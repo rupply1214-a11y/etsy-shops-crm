@@ -11,7 +11,7 @@ Data lives in your Supabase project (same tables as setup/supabase-setup.sql), s
 sees the same records. Updates: app.py downloads the newest app.py + crm.py from GitHub on every
 start, so "Refresh App" is all you need after Claude changes something.
 """
-CRM_VERSION = "1.4.2"
+CRM_VERSION = "1.5.0"
 
 import os
 import sys
@@ -29,6 +29,8 @@ import tkinter as tk
 from tkinter import ttk, filedialog, messagebox
 import customtkinter as ctk
 import requests
+
+PLAN_REPO = "rupply1214-a11y/etsy-shops-crm"  # Claude drops plan files in inbox/ here; the CRM imports them by itself
 
 try:
     import pandas as pd
@@ -1074,10 +1076,11 @@ class CRM:
                     raise
                 self.sb.sign_in(self.cfg["email"], _unpw(self.cfg["pw"]))  # remembered login on this laptop
             self.st.load(self.sb)
+            self._inbox_got = self.pull_inbox()
             return self.check_updates()
 
         def done(upd):
-            self.after_login(upd)
+            self.after_login(upd); self.inbox_note(getattr(self, "_inbox_got", None))
 
         def failed(e, tb):
             self.sb = None
@@ -1097,7 +1100,10 @@ class CRM:
     def sync(self, then=None):
         if not self.connected():
             return
-        self.bg(lambda: self.st.load(self.sb), lambda r: (self.synced(), self._refresh_shop_menu(), self.render(), then and then()), busy="Syncing...")
+        def work():
+            self.st.load(self.sb)
+            return self.pull_inbox()
+        self.bg(work, lambda got: (self.synced(), self._refresh_shop_menu(), self.render(), self.inbox_note(got), then and then()), busy="Syncing...")
 
     def _tick(self):
         self.lbl_date.configure(text=nice(today(), True))
@@ -2663,16 +2669,15 @@ Return JSON with keys alt, title, desc, tags, why:
             self.render()
         self.bg(work, done, busy="Importing...")
 
-    def check_plan(self, text):
-        t = text.strip()
-        t = re.sub(r"^```(?:json)?", "", t).strip(); t = re.sub(r"```\s*$", "", t).strip()
-        a, z = t.find("{"), t.rfind("}")
-        try:
-            if a < 0 or z < a:
-                raise ValueError("No JSON found. Ask Claude for the plan as a .json file.")
-            data = json.loads(t[a:z + 1])
-        except Exception as e:
-            self.pending_plan = dict(title="Could not read this plan", detail=str(e), tasks=[], settings=None, warn=True); self.render(); return
+    def _shop_key(self, v):
+        """Shop id or shop name (any case) -> shop id."""
+        v = str(v or "").strip()
+        for sh in self.st.shops:
+            if v == sh["id"] or v.lower() == str(sh.get("name") or "").strip().lower():
+                return sh["id"]
+        return v
+
+    def parse_plan(self, data):
         arr = data if isinstance(data, list) else (data.get("tasks") or [])
         errs, ok, unk = [], [], set(); new = upd = keep = 0
         ids = {s["id"] for s in self.st.shops}
@@ -2688,6 +2693,8 @@ Return JSON with keys alt, title, desc, tags, why:
             x["id"] = re.sub(r"[^A-Za-z0-9_.~:@+-]", "-", str(x["id"]))[:150]
             if x.get("area") and x["area"] not in AREAS:
                 x["area"] = "other"
+            if x.get("shop"):
+                x["shop"] = self._shop_key(x["shop"])
             if x.get("shop") and x["shop"] not in ids:
                 unk.add(x["shop"])
             cur = self.st.tasks.get(x["id"])
@@ -2704,14 +2711,24 @@ Return JSON with keys alt, title, desc, tags, why:
             detail += f"\nUnknown shop ids: {', '.join(sorted(unk))}. Add these shops (same id) or the tasks only show under All shops."
         if errs:
             detail += "\nSkipped: " + "; ".join(errs)
-        self.pending_plan = dict(plan=str(data.get("plan") if isinstance(data, dict) else "Imported plan") or "Imported plan", tasks=ok, settings=sett,
+        return dict(plan=str(data.get("plan") if isinstance(data, dict) else "Imported plan") or "Imported plan", tasks=ok, settings=sett,
                                  title=f'{(data.get("plan") if isinstance(data, dict) else None) or "Plan"}: {len(ok)} valid task{"s" if len(ok) != 1 else ""}', detail=detail, warn=bool(errs or unk))
+
+    def check_plan(self, text):
+        t = text.strip()
+        t = re.sub(r"^```(?:json)?", "", t).strip(); t = re.sub(r"```\s*$", "", t).strip()
+        a, z = t.find("{"), t.rfind("}")
+        try:
+            if a < 0 or z < a:
+                raise ValueError("No JSON found. Ask Claude for the plan as a .json file.")
+            data = json.loads(t[a:z + 1])
+        except Exception as e:
+            self.pending_plan = dict(title="Could not read this plan", detail=str(e), tasks=[], settings=None, warn=True); self.render(); return
+        self.pending_plan = self.parse_plan(data)
         self.render()
 
-    def run_plan_import(self):
-        pp = self.pending_plan
-        if not pp:
-            return
+    def apply_plan(self, pp):
+        """Write a parsed plan to the database (runs in the background thread)."""
         now = now_iso(); rows = []
         for x in pp["tasks"]:
             cur = self.st.tasks.get(x["id"]) or {}
@@ -2724,14 +2741,26 @@ Return JSON with keys alt, title, desc, tags, why:
                 r.update(notes=x.get("notes") or "", done_at=x.get("doneAt") or x.get("done_at"), started_at=x.get("startedAt") or x.get("started_at"))
             rows.append(r)
 
-        def work():
-            if rows:
-                self.sb.upsert("tasks", rows)
+        if rows:
+            self.sb.upsert("tasks", rows)
+        if True:
             if pp["settings"]:
                 shops = {s["id"]: dict(s) for s in self.st.shops}
                 for ps in pp["settings"]["shops"]:
-                    if not isinstance(ps, dict) or not ps.get("id"):
+                    if not isinstance(ps, dict) or not (ps.get("id") or ps.get("name")):
                         continue
+                    if ps.get("id") == "*":  # update these schedules wherever a shop already has them
+                        for x in shops.values():
+                            sch = [dict(q) for q in (x.get("schedules") or [])]; hit = False
+                            for sc in ps.get("schedules") or []:
+                                for q in sch:
+                                    if q.get("name") == sc.get("name"):
+                                        q.update(sc); hit = True
+                            if hit:
+                                x["schedules"] = sch; x["updated_at"] = now
+                                self.sb.upsert("shops", [x])
+                        continue
+                    ps = dict(ps, id=self._shop_key(ps.get("id") or ps.get("name")))
                     x = shops.get(ps["id"]) or dict(id=str(ps["id"]), name=str(ps.get("name") or ps["id"]), url="", schedules=[], csv_every_days=14, last_csv=None, sort=len(shops))
                     for a, b in (("name", "name"), ("url", "url"), ("lastCsv", "last_csv"), ("last_csv", "last_csv"), ("csvEveryDays", "csv_every_days"), ("csv_every_days", "csv_every_days")):
                         if a in ps:
@@ -2748,11 +2777,45 @@ Return JSON with keys alt, title, desc, tags, why:
                     x["updated_at"] = now; shops[x["id"]] = x
                     self.sb.upsert("shops", [x])
             self.st.load(self.sb)
-            return len(rows)
+        return len(rows)
+
+
+    # ---------- plans Claude drops in the GitHub inbox (no copy-paste needed)
+    def pull_inbox(self):
+        """Background thread: import every new inbox/*.json plan from GitHub. Returns [(file, plan name, n tasks)]."""
+        done = list(self.cfg.get("inbox_done") or []); out = []
+        try:
+            r = requests.get(f"https://api.github.com/repos/{PLAN_REPO}/contents/inbox", params={"ref": "main"}, timeout=20,
+                             headers={"Accept": "application/vnd.github+json"})
+            files = r.json() if r.status_code == 200 else []
+        except Exception:
+            return out
+        for f in sorted((f for f in files if isinstance(f, dict)), key=lambda f: f.get("name", "")):
+            name = f.get("name", "")
+            if not name.endswith(".json") or name in done or not f.get("download_url"):
+                continue
+            try:
+                data = requests.get(f["download_url"], timeout=30).json()
+                pp = self.parse_plan(data)
+                n = self.apply_plan(pp)
+            except Exception:
+                continue
+            done.append(name); out.append((name, pp.get("plan"), n))
+            self.cfg["inbox_done"] = done[-300:]; save_cfg(self.cfg)
+        return out
+
+    def inbox_note(self, got):
+        if got:
+            self.toast("New plan from Claude imported: " + ", ".join(f"{p} ({n} tasks)" for _, p, n in got), ms=6000)
+
+    def run_plan_import(self):
+        pp = self.pending_plan
+        if not pp:
+            return
 
         def done(n):
             self.pending_plan = None; self.synced(); self.toast(f"Imported {n} task{'s' if n != 1 else ''}"); self.show("Dashboard")
-        self.bg(work, done, busy="Importing...")
+        self.bg(lambda: self.apply_plan(pp), done, busy="Importing...")
 
     # ---------- shops
     def pg_shops_schedules(self):
@@ -2952,13 +3015,14 @@ Return JSON with keys alt, title, desc, tags, why:
                     else:
                         self.cfg.pop("pw", None); save_cfg(self.cfg)
                     self.st.load(self.sb)
+                    self._inbox_got = self.pull_inbox()
                     return self.check_updates()
 
                 def failed(e, tb):
                     self.sb = None; self.lbl_sync.configure(text="Not connected", text_color=C["faint"])
                     if msg.winfo_exists():
                         msg.configure(text=str(e))
-                self.bg(work, self.after_login, failed, busy="Signing in...")
+                self.bg(work, lambda upd: (self.after_login(upd), self.inbox_note(getattr(self, "_inbox_got", None))), failed, busy="Signing in...")
             self.btn(i2, "Sign in", go, "primary").pack(anchor="w", pady=(6, 0))
             pw.bind("<Return>", lambda e: go())
             return

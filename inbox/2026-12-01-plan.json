@@ -1,0 +1,494 @@
+{
+ "plan": "Claude plan 1-14 Dec 2026",
+ "settings": {
+  "shops": [
+   {
+    "id": "*",
+    "schedules": [
+     {
+      "name": "Pinterest",
+      "until": "2026-12-09",
+      "warnDays": 3
+     },
+     {
+      "name": "Instagram",
+      "until": "2027-01-09",
+      "warnDays": 10
+     }
+    ]
+   }
+  ]
+ },
+ "tasks": [
+  {
+   "id": "p1-v-xmas-1",
+   "shop": "VianaDigitalStudio",
+   "title": "Viana: apply new content, Christmas & winter 1-10 of 20",
+   "area": "listing",
+   "due": "2026-12-01",
+   "priority": 1,
+   "steps": "Why: Christmas buyers search right now, only until about 15 Dec. Every day these wait is lost sales.\n1. Open the Viana Listing Desk: https://claude.ai/artifact/JgiT9stPQCqBthm4K6CREV\n2. Open the group \"Christmas & winter\" and do items 1 to 10.\n3. For each one, in Etsy: paste the new title, the description start (keep the rest of the old description below it), the 13 tags and the alt text on the first photo. Save.\n4. Tick it in the desk so you know where you stopped.\n5. Mark this task Done. If you could not finish, write in the note which SKU you stopped at.",
+   "copy": [
+    {
+     "label": "SKUs in this batch",
+     "text": "V117, V115, V174, V190, V152, V099, V146, BUN16, BUN15, V232"
+    }
+   ],
+   "sku": "V117, V115, V174, V190, V152, V099, V146, BUN16, BUN15, V232"
+  },
+  {
+   "id": "p1-v-xmas-2",
+   "shop": "VianaDigitalStudio",
+   "title": "Viana: apply new content, Christmas & winter 11-20 of 20",
+   "area": "listing",
+   "due": "2026-12-02",
+   "priority": 1,
+   "steps": "Why: Second half of the Christmas group. Finish before the weekend so Etsy has time to re-rank them.\n1. Open the Viana Listing Desk: https://claude.ai/artifact/JgiT9stPQCqBthm4K6CREV\n2. Open the group \"Christmas & winter\" and do items 11 to 20.\n3. For each one, in Etsy: paste the new title, the description start (keep the rest of the old description below it), the 13 tags and the alt text on the first photo. Save.\n4. Tick it in the desk so you know where you stopped.\n5. Mark this task Done. If you could not finish, write in the note which SKU you stopped at.",
+   "copy": [
+    {
+     "label": "SKUs in this batch",
+     "text": "V118, V090, V085, V211, V084, V203, BUN12, V074, BUN08, V192"
+    }
+   ],
+   "sku": "V118, V090, V085, V211, V084, V203, BUN12, V074, BUN08, V192"
+  },
+  {
+   "id": "p1-v-slow-1",
+   "shop": "VianaDigitalStudio",
+   "title": "Viana: apply new content, Slowed bestsellers 1-10 of 29",
+   "area": "listing",
+   "due": "2026-12-03",
+   "priority": 2,
+   "steps": "Why: These sold well before and then stopped. New buyer words bring them back into search.\n1. Open the Viana Listing Desk: https://claude.ai/artifact/JgiT9stPQCqBthm4K6CREV\n2. Open the group \"Slowed bestsellers\" and do items 1 to 10.\n3. For each one, in Etsy: paste the new title, the description start (keep the rest of the old description below it), the 13 tags and the alt text on the first photo. Save.\n4. Tick it in the desk so you know where you stopped.\n5. Mark this task Done. If you could not finish, write in the note which SKU you stopped at.",
+   "copy": [
+    {
+     "label": "SKUs in this batch",
+     "text": "V054, V053, V056, V060, V065, V108, V063, V057, V062, V089"
+    }
+   ],
+   "sku": "V054, V053, V056, V060, V065, V108, V063, V057, V062, V089"
+  },
+  {
+   "id": "p1-v-slow-2",
+   "shop": "VianaDigitalStudio",
+   "title": "Viana: apply new content, Slowed bestsellers 11-20 of 29",
+   "area": "listing",
+   "due": "2026-12-04",
+   "priority": 2,
+   "steps": "Why: Same group, next 10.\n1. Open the Viana Listing Desk: https://claude.ai/artifact/JgiT9stPQCqBthm4K6CREV\n2. Open the group \"Slowed bestsellers\" and do items 11 to 20.\n3. For each one, in Etsy: paste the new title, the description start (keep the rest of the old description below it), the 13 tags and the alt text on the first photo. Save.\n4. Tick it in the desk so you know where you stopped.\n5. Mark this task Done. If you could not finish, write in the note which SKU you stopped at.",
+   "copy": [
+    {
+     "label": "SKUs in this batch",
+     "text": "V112, V098, V078, BUN04, V064, V066, V096, V101, V075, V073"
+    }
+   ],
+   "sku": "V112, V098, V078, BUN04, V064, V066, V096, V101, V075, V073"
+  },
+  {
+   "id": "p1-v-slow-3",
+   "shop": "VianaDigitalStudio",
+   "title": "Viana: apply new content, Slowed bestsellers 21-29 of 29",
+   "area": "listing",
+   "due": "2026-12-05",
+   "priority": 2,
+   "steps": "Why: Last 9 of the slowed bestsellers.\n1. Open the Viana Listing Desk: https://claude.ai/artifact/JgiT9stPQCqBthm4K6CREV\n2. Open the group \"Slowed bestsellers\" and do items 21 to 29.\n3. For each one, in Etsy: paste the new title, the description start (keep the rest of the old description below it), the 13 tags and the alt text on the first photo. Save.\n4. Tick it in the desk so you know where you stopped.\n5. Mark this task Done. If you could not finish, write in the note which SKU you stopped at.",
+   "copy": [
+    {
+     "label": "SKUs in this batch",
+     "text": "V093, V072, V227, V055, V209, V221, V210, V092, V128"
+    }
+   ],
+   "sku": "V093, V072, V227, V055, V209, V221, V210, V092, V128"
+  },
+  {
+   "id": "p1-v-zero-1",
+   "shop": "VianaDigitalStudio",
+   "title": "Viana: apply new content, Zero sales 1-9 of 26",
+   "area": "listing",
+   "due": "2026-12-08",
+   "priority": 2,
+   "steps": "Why: These never sold. Full new content gives them a fresh start in search.\n1. Open the Viana Listing Desk: https://claude.ai/artifact/JgiT9stPQCqBthm4K6CREV\n2. Open the group \"Zero sales\" and do items 1 to 9.\n3. For each one, in Etsy: paste the new title, the description start (keep the rest of the old description below it), the 13 tags and the alt text on the first photo. Save.\n4. Tick it in the desk so you know where you stopped.\n5. Mark this task Done. If you could not finish, write in the note which SKU you stopped at.",
+   "copy": [
+    {
+     "label": "SKUs in this batch",
+     "text": "V185, V172, V151, V126, V166, BUN14, V197, V104, BUN11"
+    }
+   ],
+   "sku": "V185, V172, V151, V126, V166, BUN14, V197, V104, BUN11"
+  },
+  {
+   "id": "p1-v-zero-2",
+   "shop": "VianaDigitalStudio",
+   "title": "Viana: apply new content, Zero sales 10-18 of 26",
+   "area": "listing",
+   "due": "2026-12-09",
+   "priority": 2,
+   "steps": "Why: Same group, next 9.\n1. Open the Viana Listing Desk: https://claude.ai/artifact/JgiT9stPQCqBthm4K6CREV\n2. Open the group \"Zero sales\" and do items 10 to 18.\n3. For each one, in Etsy: paste the new title, the description start (keep the rest of the old description below it), the 13 tags and the alt text on the first photo. Save.\n4. Tick it in the desk so you know where you stopped.\n5. Mark this task Done. If you could not finish, write in the note which SKU you stopped at.",
+   "copy": [
+    {
+     "label": "SKUs in this batch",
+     "text": "BUN13, V189, BUN05, BUN07, V180, V076, V069, V071, V149"
+    }
+   ],
+   "sku": "BUN13, V189, BUN05, BUN07, V180, V076, V069, V071, V149"
+  },
+  {
+   "id": "p1-v-zero-3",
+   "shop": "VianaDigitalStudio",
+   "title": "Viana: apply new content, Zero sales 19-26 of 26",
+   "area": "listing",
+   "due": "2026-12-10",
+   "priority": 2,
+   "steps": "Why: Last 8 of the zero-sales group.\n1. Open the Viana Listing Desk: https://claude.ai/artifact/JgiT9stPQCqBthm4K6CREV\n2. Open the group \"Zero sales\" and do items 19 to 26.\n3. For each one, in Etsy: paste the new title, the description start (keep the rest of the old description below it), the 13 tags and the alt text on the first photo. Save.\n4. Tick it in the desk so you know where you stopped.\n5. Mark this task Done. If you could not finish, write in the note which SKU you stopped at.",
+   "copy": [
+    {
+     "label": "SKUs in this batch",
+     "text": "V088, V201, V097, V109, V070, V158, BUN10, V095"
+    }
+   ],
+   "sku": "V088, V201, V097, V109, V070, V158, BUN10, V095"
+  },
+  {
+   "id": "p1-v-croc",
+   "shop": "VianaDigitalStudio",
+   "title": "Viana: apply new content, Crochet & printables 1-11 of 11",
+   "area": "listing",
+   "due": "2026-12-11",
+   "priority": 3,
+   "steps": "Why: Crochet and printable listings. Lowest priority, so they come last.\n1. Open the Viana Listing Desk: https://claude.ai/artifact/JgiT9stPQCqBthm4K6CREV\n2. Open the group \"Crochet & printables\" and do items 1 to 11.\n3. For each one, in Etsy: paste the new title, the description start (keep the rest of the old description below it), the 13 tags and the alt text on the first photo. Save.\n4. Tick it in the desk so you know where you stopped.\n5. Mark this task Done. If you could not finish, write in the note which SKU you stopped at.",
+   "copy": [
+    {
+     "label": "SKUs in this batch",
+     "text": "V001, V026, V038, V039, V041, V231, V005, V160, V161, V162, V165"
+    }
+   ],
+   "sku": "V001, V026, V038, V039, V041, V231, V005, V160, V161, V162, V165"
+  },
+  {
+   "id": "p1-reel-rl44",
+   "shop": "PatternsByRish",
+   "title": "Make reels in Gemini: RL44_BW_ButtonAtelier + RL45_Epic_NeedleMountain",
+   "area": "instagram",
+   "due": "2026-12-02",
+   "priority": 2,
+   "steps": "Why: your reel queue on Instagram and Facebook runs out on 9 Jan. These are the next ones.\n1. Open Gemini (video) and paste the prompt from Copy. One prompt = one reel. Do not split it.\n2. If the result looks AI-made (faces melt, hands wrong, objects pop in), make it again once.\n3. Download the video and put it in your reels Drive folder with the file name RL44 / RL45.\n4. Mark Done. Prompts are also in the Reel Prompt Desk: https://claude.ai/artifact/Sw7Wse9wQZtg45W8pepts3",
+   "copy": [
+    {
+     "label": "RL44_BW_ButtonAtelier",
+     "text": "10 SECONDS, PACKED AND VERY FAST: this is a hyper-fast viral reel. 18 to 20 different shots in 10 seconds, a hard cut every half second, no shot longer than 0.6 seconds. Show EVERY step of the story below in order, and fill the gaps with extra rapid inserts: extreme close-ups of the fabric weave, thread, needle, scissors blades, hands at work, garment details and faces reacting. Crash zooms, whip pans and fast camera moves in every shot; people and objects move quickly and energetically. No slow motion, no pauses, no empty or repeated shots. A dark luxury atelier. Shots: a box of black horn buttons tipped onto a table, a measuring tape snapping straight, a buttonhole being stitched in macro, a seam ripper opening it with one clean slice. Then, in the same place with the same characters and colors: Same atelier. Shots: a needle sewing a horn button with four tight stitches, the thread snipped, the coat buttoned up on a mannequin, and a fast push-in on the button catching the light. Vertical 9:16, exactly 10 seconds. Black and white, high-contrast luxury fashion-house film, hard side light, deep blacks, crisp macro details, very quick cuts on the beat. Nothing morphs inside a shot; hands have five normal fingers. Sound: crisp ASMR sounds (chalk, shears, stitching, steam) on a fast heavy beat. No text, no captions, no logos, no watermark."
+    },
+    {
+     "label": "RL45_Epic_NeedleMountain",
+     "text": "10 SECONDS, PACKED AND VERY FAST: this is a hyper-fast viral reel. 18 to 20 different shots in 10 seconds, a hard cut every half second, no shot longer than 0.6 seconds. Show EVERY step of the story below in order, and fill the gaps with extra rapid inserts: extreme close-ups of the fabric weave, thread, needle, scissors blades, hands at work, garment details and faces reacting. Crash zooms, whip pans and fast camera moves in every shot; people and objects move quickly and energetically. No slow motion, no pauses, no empty or repeated shots. Snowy mountains at sunrise. Two climbers with ropes and ice axes look up at a peak that is a giant steel sewing needle piercing the clouds, a giant thread trailing from its eye across the sky. Then, in the same place with the same characters and colors: Same climbers. They reach the giant needle's eye at the summit, the wind howls, and one climber pulls the giant thread; across the valley the thread stitches the clouds together in a glowing golden line. Vertical 9:16, exactly 10 seconds. Epic cinematic adventure film look, photorealistic, huge scale, golden-hour light, dust and wind, sweeping camera moves, very quick cuts. The explorers keep the same outfits in every shot. Sound: wind, deep drums and rising orchestra. No text, no captions, no logos, no watermark."
+    }
+   ],
+   "sku": ""
+  },
+  {
+   "id": "p1-reel-rl46",
+   "shop": "PatternsByRish",
+   "title": "Make reels in Gemini: RL46_Atelier_RedCoat + RL47_Mini_SpoolTrain",
+   "area": "instagram",
+   "due": "2026-12-03",
+   "priority": 2,
+   "steps": "Why: your reel queue on Instagram and Facebook runs out on 9 Jan. These are the next ones.\n1. Open Gemini (video) and paste the prompt from Copy. One prompt = one reel. Do not split it.\n2. If the result looks AI-made (faces melt, hands wrong, objects pop in), make it again once.\n3. Download the video and put it in your reels Drive folder with the file name RL46 / RL47.\n4. Mark Done. Prompts are also in the Reel Prompt Desk: https://claude.ai/artifact/Sw7Wse9wQZtg45W8pepts3",
+   "copy": [
+    {
+     "label": "RL46_Atelier_RedCoat",
+     "text": "10 SECONDS, PACKED AND VERY FAST: this is a hyper-fast viral reel. 18 to 20 different shots in 10 seconds, a hard cut every half second, no shot longer than 0.6 seconds. Show EVERY step of the story below in order, and fill the gaps with extra rapid inserts: extreme close-ups of the fabric weave, thread, needle, scissors blades, hands at work, garment details and faces reacting. Crash zooms, whip pans and fast camera moves in every shot; people and objects move quickly and energetically. No slow motion, no pauses, no empty or repeated shots. A warm winter atelier. Fast cuts: shears cutting scarlet wool, a chalk line on the collar, a needle racing along the lapel, a scarlet coat on a dress form with a thin layer of snow-light from the window. Then, in the same place with the same characters and colors: A snowy city street at dusk. A woman in a long scarlet wool coat walks toward camera through falling snow, she turns her collar up and smiles. Vertical 9:16, exactly 10 seconds. Fast viral reel pacing: very quick cuts, whip pans and snap zooms, speed ramps. Photorealistic real-camera footage: natural light, shallow depth of field, real fabric texture, light film grain. Nothing morphs or pops in inside a shot; hands have five normal fingers. Sound: punchy beat with a hit on every cut plus real sounds (snips, stitching, footsteps). No text, no captions, no logos, no watermark."
+    },
+    {
+     "label": "RL47_Mini_SpoolTrain",
+     "text": "10 SECONDS, PACKED AND VERY FAST: this is a hyper-fast viral reel. 18 to 20 different shots in 10 seconds, a hard cut every half second, no shot longer than 0.6 seconds. Show EVERY step of the story below in order, and fill the gaps with extra rapid inserts: extreme close-ups of the fabric weave, thread, needle, scissors blades, hands at work, garment details and faces reacting. Crash zooms, whip pans and fast camera moves in every shot; people and objects move quickly and energetically. No slow motion, no pauses, no empty or repeated shots. A tiny steam train pulled by a purple engine winds between thread spools on a sewing table, carrying fabric rolls; tiny workers in purple overalls wave from the wagons. Then, in the same place with the same characters and colors: Same train and workers. The train stops at a tiny station under a giant sewing machine, the workers unload the fabric rolls onto the machine bed, the giant needle starts stitching, and the train whistles away. Vertical 9:16, exactly 10 seconds. Macro tilt-shift photography of a real sewing table with realistic miniature figurines (like a model railway world), real textures, very shallow focus, warm lamp light. Very quick cuts, playful camera moves. The tiny workers wear purple overalls and purple caps in every shot. Sound: tiny footsteps, clanks, playful strings with a beat. No text, no captions, no watermark."
+    }
+   ],
+   "sku": ""
+  },
+  {
+   "id": "p1-reel-rl48",
+   "shop": "PatternsByRish",
+   "title": "Make reels in Gemini: RL48_Vintage_Barn_Treadle + RL49_Morph_SilkwormToGown",
+   "area": "instagram",
+   "due": "2026-12-04",
+   "priority": 2,
+   "steps": "Why: your reel queue on Instagram and Facebook runs out on 9 Jan. These are the next ones.\n1. Open Gemini (video) and paste the prompt from Copy. One prompt = one reel. Do not split it.\n2. If the result looks AI-made (faces melt, hands wrong, objects pop in), make it again once.\n3. Download the video and put it in your reels Drive folder with the file name RL48 / RL49.\n4. Mark Done. Prompts are also in the Reel Prompt Desk: https://claude.ai/artifact/Sw7Wse9wQZtg45W8pepts3",
+   "copy": [
+    {
+     "label": "RL48_Vintage_Barn_Treadle",
+     "text": "10 SECONDS, PACKED AND VERY FAST: this is a hyper-fast viral reel. 18 to 20 different shots in 10 seconds, a hard cut every half second, no shot longer than 0.6 seconds. Show EVERY step of the story below in order, and fill the gaps with extra rapid inserts: extreme close-ups of the fabric weave, thread, needle, scissors blades, hands at work, garment details and faces reacting. Crash zooms, whip pans and fast camera moves in every shot; people and objects move quickly and energetically. No slow motion, no pauses, no empty or repeated shots. An old wooden barn in winter light. Fast cuts: snow on the window, a dusty cast-iron treadle machine, a hand wiping the dust off its gold name plate, the iron treadle rocking. Then, in the same place with the same characters and colors: Same barn. Fast cuts: the needle stitching a patchwork quilt, the quilt growinga quick shot of the finished patchwork quilt thrown over a chair beside the old machine, dust floating in the light. Vertical 9:16, exactly 10 seconds. Fast viral reel pacing: very quick cuts, whip pans and snap zooms, speed ramps. Photorealistic real-camera footage: natural light, shallow depth of field, real fabric texture, light film grain. Nothing morphs or pops in inside a shot; hands have five normal fingers. Sound: punchy beat with a hit on every cut plus real sounds (snips, stitching, footsteps). No text, no captions, no logos, no watermark."
+    },
+    {
+     "label": "RL49_Morph_SilkwormToGown",
+     "text": "10 SECONDS, PACKED AND VERY FAST: this is a hyper-fast viral reel. 18 to 20 different shots in 10 seconds, a hard cut every half second, no shot longer than 0.6 seconds. Show EVERY step of the story below in order, and fill the gaps with extra rapid inserts: extreme close-ups of the fabric weave, thread, needle, scissors blades, hands at work, garment details and faces reacting. Crash zooms, whip pans and fast camera moves in every shot; people and objects move quickly and energetically. No slow motion, no pauses, no empty or repeated shots. A silk cocoon rests on a mulberry leaf on the stand. It morphs into shining raw silk threads, then into a spool of ivory silk thread, then into a folded bolt of ivory silk. Then, in the same place with the same characters and colors: The folded ivory silk on the stand morphs into flat pattern pieces, which rise and assemble into a flowing ivory silk evening gown on a dress form, which quickly rotates. Vertical 9:16, exactly 10 seconds. Minimal luxury product film on a warm sand-colored seamless studio background, soft daylight, the object centered. Each object smoothly transforms into the next in a clean, satisfying morph, one quick transformation every 0.7 seconds. Sound: soft whooshes on each transformation and gentle piano. No text, no captions, no logos, no watermark."
+    }
+   ],
+   "sku": ""
+  },
+  {
+   "id": "p1-reel-rl50",
+   "shop": "PatternsByRish",
+   "title": "Make reels in Gemini: RL50_Cartoon_TailorCat + RL51_BW_SuitFitting",
+   "area": "instagram",
+   "due": "2026-12-05",
+   "priority": 2,
+   "steps": "Why: your reel queue on Instagram and Facebook runs out on 9 Jan. These are the next ones.\n1. Open Gemini (video) and paste the prompt from Copy. One prompt = one reel. Do not split it.\n2. If the result looks AI-made (faces melt, hands wrong, objects pop in), make it again once.\n3. Download the video and put it in your reels Drive folder with the file name RL50 / RL51.\n4. Mark Done. Prompts are also in the Reel Prompt Desk: https://claude.ai/artifact/Sw7Wse9wQZtg45W8pepts3",
+   "copy": [
+    {
+     "label": "RL50_Cartoon_TailorCat",
+     "text": "10 SECONDS, PACKED AND VERY FAST: this is a hyper-fast viral reel. 18 to 20 different shots in 10 seconds, a hard cut every half second, no shot longer than 0.6 seconds. Show EVERY step of the story below in order, and fill the gaps with extra rapid inserts: extreme close-ups of the fabric weave, thread, needle, scissors blades, hands at work, garment details and faces reacting. Crash zooms, whip pans and fast camera moves in every shot; people and objects move quickly and energetically. No slow motion, no pauses, no empty or repeated shots. A tiny tailor shop at night. A fluffy orange cat in a little waistcoat sneaks onto the sewing table while the tailor sleeps in his chair, and starts playing with a red thread spool. Then, in the same place with the same characters and colors: Same cat and shop. The cat tangles the thread, accidentally starts the sewing machine, and in a fast funny sequence ends up sewing a perfect tiny red scarf, which it wears proudly as the tailor wakes up shocked. Vertical 9:16, exactly 10 seconds. High-quality 3D animated film style like a big studio movie: expressive characters, warm cinematic lighting, smooth camera moves, very quick cuts. Characters keep exactly the same face, hair and clothes in every shot. Sound: lively music and cartoon sound effects, short happy gasps, no spoken words. No text, no captions, no logos, no watermark."
+    },
+    {
+     "label": "RL51_BW_SuitFitting",
+     "text": "10 SECONDS, PACKED AND VERY FAST: this is a hyper-fast viral reel. 18 to 20 different shots in 10 seconds, a hard cut every half second, no shot longer than 0.6 seconds. Show EVERY step of the story below in order, and fill the gaps with extra rapid inserts: extreme close-ups of the fabric weave, thread, needle, scissors blades, hands at work, garment details and faces reacting. Crash zooms, whip pans and fast camera moves in every shot; people and objects move quickly and energetically. No slow motion, no pauses, no empty or repeated shots. A bespoke tailoring room. Shots: a tape measure around a man's chest, chalk marks on a basted jacket, pins along the sleeve, shears trimming a thread. Then, in the same place with the same characters and colors: Same room. Shots: the finished black suit jacket slipped onto the man's shoulders, his hand buttoning ita quick turn in front of an old mirror, the tailor nodding. Vertical 9:16, exactly 10 seconds. Black and white, high-contrast luxury fashion-house film, hard side light, deep blacks, crisp macro details, very quick cuts on the beat. Nothing morphs inside a shot; hands have five normal fingers. Sound: crisp ASMR sounds (chalk, shears, stitching, steam) on a fast heavy beat. No text, no captions, no logos, no watermark."
+    }
+   ],
+   "sku": ""
+  },
+  {
+   "id": "p1-reel-rl52",
+   "shop": "PatternsByRish",
+   "title": "Make reels in Gemini: RL52_Vintage_TwoGenerations + RL53_Atelier_LinenSummer",
+   "area": "instagram",
+   "due": "2026-12-07",
+   "priority": 2,
+   "steps": "Why: your reel queue on Instagram and Facebook runs out on 9 Jan. These are the next ones.\n1. Open Gemini (video) and paste the prompt from Copy. One prompt = one reel. Do not split it.\n2. If the result looks AI-made (faces melt, hands wrong, objects pop in), make it again once.\n3. Download the video and put it in your reels Drive folder with the file name RL52 / RL53.\n4. Mark Done. Prompts are also in the Reel Prompt Desk: https://claude.ai/artifact/Sw7Wse9wQZtg45W8pepts3",
+   "copy": [
+    {
+     "label": "RL52_Vintage_TwoGenerations",
+     "text": "10 SECONDS, PACKED AND VERY FAST: this is a hyper-fast viral reel. 18 to 20 different shots in 10 seconds, a hard cut every half second, no shot longer than 0.6 seconds. Show EVERY step of the story below in order, and fill the gaps with extra rapid inserts: extreme close-ups of the fabric weave, thread, needle, scissors blades, hands at work, garment details and faces reacting. Crash zooms, whip pans and fast camera moves in every shot; people and objects move quickly and energetically. No slow motion, no pauses, no empty or repeated shots. A warm living room. Fast cuts: an old black hand-crank machine and a modern white machine side by side, an old woman's hand turning the crank, a young woman's hand pressing the pedal, both needles stitching. Then, in the same place with the same characters and colors: Same room. Fast cuts: both women lift their finished pieces, a matching pair of plaid dresses, then they stand together in the dresses and laugh. Vertical 9:16, exactly 10 seconds. Fast viral reel pacing: very quick cuts, whip pans and snap zooms, speed ramps. Photorealistic real-camera footage: natural light, shallow depth of field, real fabric texture, light film grain. Nothing morphs or pops in inside a shot; hands have five normal fingers. Sound: punchy beat with a hit on every cut plus real sounds (snips, stitching, footsteps). No text, no captions, no logos, no watermark."
+    },
+    {
+     "label": "RL53_Atelier_LinenSummer",
+     "text": "10 SECONDS, PACKED AND VERY FAST: this is a hyper-fast viral reel. 18 to 20 different shots in 10 seconds, a hard cut every half second, no shot longer than 0.6 seconds. Show EVERY step of the story below in order, and fill the gaps with extra rapid inserts: extreme close-ups of the fabric weave, thread, needle, scissors blades, hands at work, garment details and faces reacting. Crash zooms, whip pans and fast camera moves in every shot; people and objects move quickly and energetically. No slow motion, no pauses, no empty or repeated shots. A bright seaside studio with open windows. Fast cuts: scissors cutting natural linen, the needle stitching a boatneck, linen fluttering in the breeze, a linen midi dress on a dress form. Then, in the same place with the same characters and colors: A sunny Mediterranean street with white walls and bougainvillea. A woman in a natural linen boatneck midi dress walks toward camera, the dress moving in the breeze. Vertical 9:16, exactly 10 seconds. Fast viral reel pacing: very quick cuts, whip pans and snap zooms, speed ramps. Photorealistic real-camera footage: natural light, shallow depth of field, real fabric texture, light film grain. Nothing morphs or pops in inside a shot; hands have five normal fingers. Sound: punchy beat with a hit on every cut plus real sounds (snips, stitching, footsteps). No text, no captions, no logos, no watermark."
+    }
+   ],
+   "sku": ""
+  },
+  {
+   "id": "p1-reel-rl54",
+   "shop": "PatternsByRish",
+   "title": "Make reels in Gemini: RL54_Mini_ThreadNeedleTeam + RL55_Epic_SewingShipStorm",
+   "area": "instagram",
+   "due": "2026-12-08",
+   "priority": 2,
+   "steps": "Why: your reel queue on Instagram and Facebook runs out on 9 Jan. These are the next ones.\n1. Open Gemini (video) and paste the prompt from Copy. One prompt = one reel. Do not split it.\n2. If the result looks AI-made (faces melt, hands wrong, objects pop in), make it again once.\n3. Download the video and put it in your reels Drive folder with the file name RL54 / RL55.\n4. Mark Done. Prompts are also in the Reel Prompt Desk: https://claude.ai/artifact/Sw7Wse9wQZtg45W8pepts3",
+   "copy": [
+    {
+     "label": "RL54_Mini_ThreadNeedleTeam",
+     "text": "10 SECONDS, PACKED AND VERY FAST: this is a hyper-fast viral reel. 18 to 20 different shots in 10 seconds, a hard cut every half second, no shot longer than 0.6 seconds. Show EVERY step of the story below in order, and fill the gaps with extra rapid inserts: extreme close-ups of the fabric weave, thread, needle, scissors blades, hands at work, garment details and faces reacting. Crash zooms, whip pans and fast camera moves in every shot; people and objects move quickly and energetically. No slow motion, no pauses, no empty or repeated shots. A tiny team of workers in purple overalls stands in front of a giant sewing needle lying on the table, holding the end of a giant thread like a fire hose. Then, in the same place with the same characters and colors: Same team. They run in a line and push the thread end through the giant needle's eye together, it goes through, and they celebrate with a tiny confetti cannon. Vertical 9:16, exactly 10 seconds. Macro tilt-shift photography of a real sewing table with realistic miniature figurines (like a model railway world), real textures, very shallow focus, warm lamp light. Very quick cuts, playful camera moves. The tiny workers wear purple overalls and purple caps in every shot. Sound: tiny footsteps, clanks, playful strings with a beat. No text, no captions, no watermark."
+    },
+    {
+     "label": "RL55_Epic_SewingShipStorm",
+     "text": "10 SECONDS, PACKED AND VERY FAST: this is a hyper-fast viral reel. 18 to 20 different shots in 10 seconds, a hard cut every half second, no shot longer than 0.6 seconds. Show EVERY step of the story below in order, and fill the gaps with extra rapid inserts: extreme close-ups of the fabric weave, thread, needle, scissors blades, hands at work, garment details and faces reacting. Crash zooms, whip pans and fast camera moves in every shot; people and objects move quickly and energetically. No slow motion, no pauses, no empty or repeated shots. A wild ocean storm at night. A giant wooden ship whose sails are made of patchwork fabric is torn by the wind; sailors look up in fear as a sail rips open. Then, in the same place with the same characters and colors: Same ship and sailors. A sailor with a giant needle and thread climbs the mast and stitches the sail closed in quick strong stitches, the storm breaks, golden sunrise light hits the patchwork sails. Vertical 9:16, exactly 10 seconds. Epic cinematic adventure film look, photorealistic, huge scale, golden-hour light, dust and wind, sweeping camera moves, very quick cuts. The explorers keep the same outfits in every shot. Sound: wind, deep drums and rising orchestra. No text, no captions, no logos, no watermark."
+    }
+   ],
+   "sku": ""
+  },
+  {
+   "id": "p1-reel-rl56",
+   "shop": "PatternsByRish",
+   "title": "Make reels in Gemini: RL56_Vintage_Singer1920_Restored + RL57_Sketch_KidsDress",
+   "area": "instagram",
+   "due": "2026-12-09",
+   "priority": 2,
+   "steps": "Why: your reel queue on Instagram and Facebook runs out on 9 Jan. These are the next ones.\n1. Open Gemini (video) and paste the prompt from Copy. One prompt = one reel. Do not split it.\n2. If the result looks AI-made (faces melt, hands wrong, objects pop in), make it again once.\n3. Download the video and put it in your reels Drive folder with the file name RL56 / RL57.\n4. Mark Done. Prompts are also in the Reel Prompt Desk: https://claude.ai/artifact/Sw7Wse9wQZtg45W8pepts3",
+   "copy": [
+    {
+     "label": "RL56_Vintage_Singer1920_Restored",
+     "text": "10 SECONDS, PACKED AND VERY FAST: this is a hyper-fast viral reel. 18 to 20 different shots in 10 seconds, a hard cut every half second, no shot longer than 0.6 seconds. Show EVERY step of the story below in order, and fill the gaps with extra rapid inserts: extreme close-ups of the fabric weave, thread, needle, scissors blades, hands at work, garment details and faces reacting. Crash zooms, whip pans and fast camera moves in every shot; people and objects move quickly and energetically. No slow motion, no pauses, no empty or repeated shots. A workshop bench. Fast cuts: a rusty 1920s Singer under a lamp, a brush sweeping dust, a screwdriver opening the face plate, oil dripping on the gears. Then, in the same place with the same characters and colors: Same Singer, now shining. Fast cuts: new thread through the needle, the needle stitching burgundy velvet perfectlya quick hero shot of the restored machine glowing under the lamp. Vertical 9:16, exactly 10 seconds. Fast viral reel pacing: very quick cuts, whip pans and snap zooms, speed ramps. Photorealistic real-camera footage: natural light, shallow depth of field, real fabric texture, light film grain. Nothing morphs or pops in inside a shot; hands have five normal fingers. Sound: punchy beat with a hit on every cut plus real sounds (snips, stitching, footsteps). No text, no captions, no logos, no watermark."
+    },
+    {
+     "label": "RL57_Sketch_KidsDress",
+     "text": "10 SECONDS, PACKED AND VERY FAST: this is a hyper-fast viral reel. 18 to 20 different shots in 10 seconds, a hard cut every half second, no shot longer than 0.6 seconds. Show EVERY step of the story below in order, and fill the gaps with extra rapid inserts: extreme close-ups of the fabric weave, thread, needle, scissors blades, hands at work, garment details and faces reacting. Crash zooms, whip pans and fast camera moves in every shot; people and objects move quickly and energetically. No slow motion, no pauses, no empty or repeated shots. A child's crayon drawing of a pink tutu dress on paper, then fast cuts: a mother's hands cutting pink tulle, the needle stitching a bodice, the little dress on a hanger. Then, in the same place with the same characters and colors: A sunny garden. A little girl in the pink tulle dress runs out, holds up her crayon drawing next to the dress and twirls, laughing. Vertical 9:16, exactly 10 seconds. Fast viral reel pacing: very quick cuts, whip pans and snap zooms, speed ramps. Photorealistic real-camera footage: natural light, shallow depth of field, real fabric texture, light film grain. Nothing morphs or pops in inside a shot; hands have five normal fingers. Sound: punchy beat with a hit on every cut plus real sounds (snips, stitching, footsteps). No text, no captions, no logos, no watermark."
+    }
+   ],
+   "sku": ""
+  },
+  {
+   "id": "p1-reel-rl58",
+   "shop": "PatternsByRish",
+   "title": "Make reels in Gemini: RL58_Pixar_DressForInterview + RL59_Morph_WoolToSweater",
+   "area": "instagram",
+   "due": "2026-12-10",
+   "priority": 2,
+   "steps": "Why: your reel queue on Instagram and Facebook runs out on 9 Jan. These are the next ones.\n1. Open Gemini (video) and paste the prompt from Copy. One prompt = one reel. Do not split it.\n2. If the result looks AI-made (faces melt, hands wrong, objects pop in), make it again once.\n3. Download the video and put it in your reels Drive folder with the file name RL58 / RL59.\n4. Mark Done. Prompts are also in the Reel Prompt Desk: https://claude.ai/artifact/Sw7Wse9wQZtg45W8pepts3",
+   "copy": [
+    {
+     "label": "RL58_Pixar_DressForInterview",
+     "text": "10 SECONDS, PACKED AND VERY FAST: this is a hyper-fast viral reel. 18 to 20 different shots in 10 seconds, a hard cut every half second, no shot longer than 0.6 seconds. Show EVERY step of the story below in order, and fill the gaps with extra rapid inserts: extreme close-ups of the fabric weave, thread, needle, scissors blades, hands at work, garment details and faces reacting. Crash zooms, whip pans and fast camera moves in every shot; people and objects move quickly and energetically. No slow motion, no pauses, no empty or repeated shots. A small apartment at night. A nervous young woman holds a job interview letter and looks at an empty closet. She pulls out a sewing machine and a roll of navy fabric with determination. Then, in the same place with the same characters and colors: Same woman and apartment, morning. She sews quickly in a fun montage, then walks confidently into a bright office in a sharp navy dress, and the interviewer smiles and shakes her hand. Vertical 9:16, exactly 10 seconds. High-quality 3D animated film style like a big studio movie: expressive characters, warm cinematic lighting, smooth camera moves, very quick cuts. Characters keep exactly the same face, hair and clothes in every shot. Sound: lively music and cartoon sound effects, short happy gasps, no spoken words. No text, no captions, no logos, no watermark."
+    },
+    {
+     "label": "RL59_Morph_WoolToSweater",
+     "text": "10 SECONDS, PACKED AND VERY FAST: this is a hyper-fast viral reel. 18 to 20 different shots in 10 seconds, a hard cut every half second, no shot longer than 0.6 seconds. Show EVERY step of the story below in order, and fill the gaps with extra rapid inserts: extreme close-ups of the fabric weave, thread, needle, scissors blades, hands at work, garment details and faces reacting. Crash zooms, whip pans and fast camera moves in every shot; people and objects move quickly and energetically. No slow motion, no pauses, no empty or repeated shots. A fluffy cream sheep stands on the stand. It morphs into a ball of cream wool, then into a cone of cream yarn, then into a folded piece of cream knit fabric. Then, in the same place with the same characters and colors: The cream knit fabric on the stand morphs into flat pattern pieces, which assemble into a cozy cream knit sweater on a hanger, which quickly rotates as a few snowflakes fall. Vertical 9:16, exactly 10 seconds. Minimal luxury product film on a warm sand-colored seamless studio background, soft daylight, the object centered. Each object smoothly transforms into the next in a clean, satisfying morph, one quick transformation every 0.7 seconds. Sound: soft whooshes on each transformation and gentle piano. No text, no captions, no logos, no watermark."
+    }
+   ],
+   "sku": ""
+  },
+  {
+   "id": "p1-reel-rl60",
+   "shop": "PatternsByRish",
+   "title": "Make reels in Gemini: RL60_Atelier_ValentineRed",
+   "area": "instagram",
+   "due": "2026-12-11",
+   "priority": 2,
+   "steps": "Why: your reel queue on Instagram and Facebook runs out on 9 Jan. These are the next ones.\n1. Open Gemini (video) and paste the prompt from Copy. One prompt = one reel. Do not split it.\n2. If the result looks AI-made (faces melt, hands wrong, objects pop in), make it again once.\n3. Download the video and put it in your reels Drive folder with the file name RL60.\n4. Mark Done. Prompts are also in the Reel Prompt Desk: https://claude.ai/artifact/Sw7Wse9wQZtg45W8pepts3",
+   "copy": [
+    {
+     "label": "RL60_Atelier_ValentineRed",
+     "text": "10 SECONDS, PACKED AND VERY FAST: this is a hyper-fast viral reel. 18 to 20 different shots in 10 seconds, a hard cut every half second, no shot longer than 0.6 seconds. Show EVERY step of the story below in order, and fill the gaps with extra rapid inserts: extreme close-ups of the fabric weave, thread, needle, scissors blades, hands at work, garment details and faces reacting. Crash zooms, whip pans and fast camera moves in every shot; people and objects move quickly and energetically. No slow motion, no pauses, no empty or repeated shots. A romantic atelier with roses on the table. Fast cuts: shears slicing red satin, pins along a sweetheart neckline, the needle racing along the seam, a red satin dress on a dress form. Then, in the same place with the same characters and colors: A candle-lit restaurant at night. A woman in the red satin sweetheart dress walks to a table with roses, turns and smiles. Vertical 9:16, exactly 10 seconds. Fast viral reel pacing: very quick cuts, whip pans and snap zooms, speed ramps. Photorealistic real-camera footage: natural light, shallow depth of field, real fabric texture, light film grain. Nothing morphs or pops in inside a shot; hands have five normal fingers. Sound: punchy beat with a hit on every cut plus real sounds (snips, stitching, footsteps). No text, no captions, no logos, no watermark."
+    }
+   ],
+   "sku": ""
+  },
+  {
+   "id": "p1-reel-handover",
+   "shop": "PatternsByRish",
+   "title": "Tell Claude: reels RL44-RL60 are in Drive",
+   "area": "instagram",
+   "due": "2026-12-12",
+   "priority": 1,
+   "steps": "1. Check that all reels RL44 to RL60 are in the Drive folder.\n2. Send the message from Copy to Claude in this chat.\nClaude adds the captions and hashtags and puts them in the automatic posting queue, so posting never stops after 9 Jan.",
+   "copy": [
+    {
+     "label": "Message for Claude",
+     "text": "Reels RL44 to RL60 are in my Drive reels folder. Please add captions/hashtags and put them in the auto-posting queue after RL41."
+    }
+   ],
+   "sku": ""
+  },
+  {
+   "id": "p1-csv-rish-sew",
+   "shop": "PatternsByRish",
+   "title": "6 Dec review: download Rish + SewPatternsCo CSVs, import, send to Claude",
+   "area": "data",
+   "due": "2026-12-06",
+   "priority": 1,
+   "steps": "Why: this is the 30-day review. 103 Rish listings stopped selling and 21 are declining; Claude needs fresh files to fix them.\n1. In Etsy (PatternsByRish): Shop Manager > Settings > Options > Download data: download Listings CSV and Order Items CSV (all of 2026).\n2. Do the same in SewPatternsCo.\n3. In the CRM: Import data > import all 4 files into the right shop.\n4. Send the 4 files to Claude with the message from Copy.\n5. Mark Done. Claude then makes the new listing desks and the next tasks arrive in the CRM by themselves.",
+   "copy": [
+    {
+     "label": "Message for Claude",
+     "text": "6 Dec review: here are the Listings and Order Items CSVs for PatternsByRish and SewPatternsCo. Please check results of the last changes, fix stopped and declining listings, make the listing desks, and put the next tasks in my CRM."
+    }
+   ],
+   "sku": ""
+  },
+  {
+   "id": "p1-csv-viana",
+   "shop": "VianaDigitalStudio",
+   "title": "Viana orders check: download CSVs, import, send to Claude",
+   "area": "data",
+   "due": "2026-12-12",
+   "priority": 1,
+   "steps": "Why: first check of the Viana changes (Christmas group went live 1-2 Dec).\n1. In Etsy (VianaDigitalStudio): download Listings CSV and Order Items CSV.\n2. In the CRM: Import data > import both into VianaDigitalStudio.\n3. Send both files to Claude with the message from Copy.\n4. Mark Done.",
+   "copy": [
+    {
+     "label": "Message for Claude",
+     "text": "12 Dec Viana check: here are the VianaDigitalStudio Listings and Order Items CSVs. Please check what changed after the new content and tell me what to do next."
+    }
+   ],
+   "sku": ""
+  },
+  {
+   "id": "p1-pin-file5",
+   "shop": "PatternsByRish",
+   "title": "Pinterest File 5 (10-23 Dec): get it from Claude",
+   "area": "pinterest",
+   "due": "2026-12-07",
+   "priority": 1,
+   "steps": "Why: Pinterest posts are scheduled only until 9 Dec.\n1. Send the message from Copy to Claude.\n2. Claude gives you the bulk file. Upload it in Pinterest (Create > Bulk create pins).\n3. Check that the first pin shows on 10 Dec, then mark Done.",
+   "copy": [
+    {
+     "label": "Message for Claude",
+     "text": "Please make Pinterest File 5 for 10-23 Dec (1 image pin + 1 video pin daily) for PatternsByRish."
+    }
+   ],
+   "sku": ""
+  },
+  {
+   "id": "p1-pin-bun033",
+   "shop": "PatternsByRish",
+   "title": "Pinterest: pin BUN033 photo + reel (skip if done)",
+   "area": "pinterest",
+   "due": "2026-12-01",
+   "priority": 3,
+   "steps": "1. If you already pinned BUN033, just mark Done.\n2. Otherwise: pin the BUN033 post image and the BUN033 reel on Pinterest with the Pinterest text Claude gave you, linked to the Etsy listing.",
+   "copy": [],
+   "sku": ""
+  },
+  {
+   "id": "p1-bun17",
+   "shop": "VianaDigitalStudio",
+   "title": "Viana BUN17: put Claude's new content on Etsy (skip if done)",
+   "area": "listing",
+   "due": "2026-12-01",
+   "priority": 2,
+   "steps": "1. If BUN17 already has the new title and tags, mark Done.\n2. Otherwise paste the title, description start, 13 tags and alt text Claude gave you on 1 Dec into the BUN17 listing and save.",
+   "copy": [],
+   "sku": "BUN17"
+  },
+  {
+   "id": "p1-tips-next",
+   "shop": "PatternsByRish",
+   "title": "Ask Claude for the next tip reels",
+   "area": "instagram",
+   "due": "2026-12-09",
+   "priority": 2,
+   "steps": "Why: Claude's tip reels (Tue/Thu/Sat) are made until 12 Dec.\nSend the message from Copy to Claude and mark Done.",
+   "copy": [
+    {
+     "label": "Message for Claude",
+     "text": "My tip reels end on 12 Dec. Please make the next 6 tip reels (20+ sec, fast, with music, 100% correct tips) and add them to the tip stream."
+    }
+   ],
+   "sku": ""
+  },
+  {
+   "id": "p1-insights-12-07",
+   "shop": "PatternsByRish",
+   "title": "Instagram weekly insights: screenshot to Claude",
+   "area": "review",
+   "due": "2026-12-07",
+   "priority": 2,
+   "steps": "Why: tells Claude which reels and posts work, so next prompts copy the winners.\n1. Instagram > Professional dashboard > Insights > last 7 days.\n2. Screenshot Overview, Accounts reached and Content (top reels/posts).\n3. Send them to Claude with the message from Copy. Mark Done.",
+   "copy": [
+    {
+     "label": "Message for Claude",
+     "text": "Weekly Instagram insights screenshots. Which reels/posts did best, and what should we change in the next prompts?"
+    }
+   ],
+   "sku": ""
+  },
+  {
+   "id": "p1-insights-12-14",
+   "shop": "PatternsByRish",
+   "title": "Instagram weekly insights: screenshot to Claude",
+   "area": "review",
+   "due": "2026-12-14",
+   "priority": 2,
+   "steps": "Why: tells Claude which reels and posts work, so next prompts copy the winners.\n1. Instagram > Professional dashboard > Insights > last 7 days.\n2. Screenshot Overview, Accounts reached and Content (top reels/posts).\n3. Send them to Claude with the message from Copy. Mark Done.",
+   "copy": [
+    {
+     "label": "Message for Claude",
+     "text": "Weekly Instagram insights screenshots. Which reels/posts did best, and what should we change in the next prompts?"
+    }
+   ],
+   "sku": ""
+  },
+  {
+   "id": "p1-next-plan",
+   "shop": "PatternsByRish",
+   "title": "Get the next 2-week plan from Claude",
+   "area": "other",
+   "due": "2026-12-14",
+   "priority": 1,
+   "steps": "1. In the CRM open Report for Claude and copy the report.\n2. Paste it to Claude with the message from Copy.\n3. The new tasks then appear in the CRM by themselves when you open it or press Sync.",
+   "copy": [
+    {
+     "label": "Message for Claude",
+     "text": "Here is my CRM report. Please make my next 2-week work plan and put it in the CRM inbox."
+    }
+   ],
+   "sku": ""
+  }
+ ]
+}
