@@ -11,7 +11,7 @@ Data lives in your Supabase project (same tables as setup/supabase-setup.sql), s
 sees the same records. Updates: app.py downloads the newest app.py + crm.py from GitHub on every
 start, so "Refresh App" is all you need after Claude changes something.
 """
-CRM_VERSION = "1.5.1"
+CRM_VERSION = "1.5.2"
 
 import os
 import sys
@@ -1342,6 +1342,24 @@ class CRM:
         else:
             self.btn(row, "Reopen", lambda: self.task_act(t, "undo"), small=True).pack(side="left", padx=(0, 6))
         self.btn(row, "Steps & copy text", lambda: self.task_dialog(t["id"]), small=True).pack(side="left", padx=(0, 6))
+        self.btn(row, "Not clear? Ask Claude", lambda: self.copy(self.ask_text(t), "Copied. Paste it to Claude in the chat."), "ghost", small=True).pack(side="left", padx=(0, 6))
+
+    def ask_text(self, t):
+        """Everything about one task, for Claude, when the user does not understand it."""
+        L = ["I don't understand this CRM task. Please explain it step by step in simple Hinglish, one step at a time, and tell me exactly what to click.", "",
+             "Task: " + str(t.get("title") or ""),
+             "Shop: " + (self.st.shop_name(t["shop"]) if t.get("shop") else "All shops"),
+             "Due: " + str(t.get("due") or "no date") + "   Status: " + STATUS.get(t.get("status"), str(t.get("status"))) + "   Task id: " + str(t.get("id"))]
+        if t.get("sku"):
+            L.append("SKU: " + str(t["sku"]))
+        if t.get("steps"):
+            L += ["", "Steps in the CRM:", str(t["steps"])]
+        for c in t.get("copy") or []:
+            L += ["", "Copy text (" + str(c.get("label") or "") + "):", str(c.get("text") or "")]
+        if t.get("notes"):
+            L += ["", "My note: " + str(t["notes"])]
+        L += ["", "My question: "]
+        return "\n".join(L)
 
     def save_task(self, t, then=None):
         t["updated_at"] = now_iso()
