@@ -11,7 +11,7 @@ Data lives in your Supabase project (same tables as setup/supabase-setup.sql), s
 sees the same records. Updates: app.py downloads the newest app.py + crm.py from GitHub on every
 start, so "Refresh App" is all you need after Claude changes something.
 """
-CRM_VERSION = "1.3.2"
+CRM_VERSION = "1.3.3"
 
 import os
 import sys
@@ -2026,6 +2026,14 @@ class CRM:
         b = ctk.CTkFrame(tc, fg_color="transparent"); b.pack(fill="x", pady=(8, 0))
         self.btn(b, "Copy top 13 tags", lambda: self.copy(", ".join(t for t, _ in top[:13]), "Top 13 tags copied"), small=True).pack(side="left")
         self.btn(b, "Copy all titles", lambda: self.copy("\n".join(r["title"] for r in rows), "Titles copied"), small=True).pack(side="left", padx=8)
+
+        def for_claude():
+            out = [f'COMPETITOR RESEARCH ({res["q"]}) from my Etsy API:']
+            for n, r in enumerate(rows, 1):
+                out.append(f'{n}. TITLE: {r["title"]}\n   {r["favs"]} favourites, {r["views"]} views, {r["price"]}\n   TAGS: {", ".join(r["tags"])}')
+            out.append("MOST USED TAGS: " + ", ".join(f"{t} ({k})" for t, k in top))
+            self.copy("\n".join(out), "Research copied. Paste it to Claude with your thumbnail")
+        self.btn(b, "Copy for Claude", for_claude, "primary", small=True).pack(side="left")
         if res.get("missing"):
             ctk.CTkLabel(tc, text="Not found (sold out, removed or private): " + ", ".join(res["missing"]), font=F(11, mono=True), text_color=C["warn"], anchor="w").pack(fill="x", pady=(6, 0))
         self.section(p, "Listings", len(rows))
