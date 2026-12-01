@@ -1,0 +1,47 @@
+{
+ "plan": "Claude plan 1-14 Dec 2026 (Rish + Sew)",
+ "removeTasks": [
+  "p1-pin-bun033"
+ ],
+ "tasks": [
+  {
+   "id": "p1-pin-file5",
+   "shop": "PatternsByRish",
+   "title": "Pinterest File 5 (10-23 Dec): create 1 board, then upload the file",
+   "area": "pinterest",
+   "due": "2026-12-02",
+   "priority": 1,
+   "steps": "Claude already made File 5: 42 new pins, tall 2:3 size, each linking to its own Etsy listing.\n1. Pinterest > your profile > + > Board. Name it exactly: Cottagecore and Linen Sewing Patterns\n2. Pinterest > + (Create) > Bulk create Pins > upload the file Pinterest_Pins_File5_10Dec-23Dec.csv (Claude sent it in the chat).\n3. Open Scheduled Pins: you should see pins from 10 Dec onward. Screenshot to Claude.\nIf you get stuck, press 'Not clear? Ask Claude'.",
+   "copy": [
+    {
+     "label": "Board name",
+     "text": "Cottagecore and Linen Sewing Patterns"
+    }
+   ]
+  },
+  {
+   "id": "p1-pin-etsy-claim",
+   "shop": "PatternsByRish",
+   "title": "Pinterest: connect your Etsy shop (claim)",
+   "area": "pinterest",
+   "due": "2026-12-03",
+   "priority": 2,
+   "steps": "Why: Pinterest then knows the Etsy pins are yours and shows them more, with price on the pin.\n1. Pinterest > Settings > Claimed accounts.\n2. If you see Etsy there, click Claim and log in to Etsy.\n3. Screenshot to Claude either way (if Etsy is not in the list, Claude tells you the other way)."
+  },
+  {
+   "id": "p1-pin-check",
+   "shop": "PatternsByRish",
+   "title": "Pinterest: 2-week results screenshot",
+   "area": "review",
+   "due": "2026-12-24",
+   "priority": 2,
+   "steps": "1. Pinterest > Analytics > Overview > last 30 days.\n2. Screenshot impressions, saves and outbound clicks, plus Top pins.\n3. Send to Claude. Claude keeps what works in File 6.",
+   "copy": [
+    {
+     "label": "Message for Claude",
+     "text": "Pinterest analytics after File 5 (screenshots attached). What worked, and what changes for File 6?"
+    }
+   ]
+  }
+ ]
+}
