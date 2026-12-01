@@ -11,7 +11,7 @@ Data lives in your Supabase project (same tables as setup/supabase-setup.sql), s
 sees the same records. Updates: app.py downloads the newest app.py + crm.py from GitHub on every
 start, so "Refresh App" is all you need after Claude changes something.
 """
-CRM_VERSION = "1.2.2"
+CRM_VERSION = "1.3.0"
 
 import os
 import sys
@@ -838,9 +838,9 @@ class PhotoSync:
 
 
 # ------------------------------------------------------------------ the CRM UI
-CRM_PAGES = ["Dashboard", "Tasks", "This week", "Listings", "Photos", "Orders & sales", "Customers", "Sheets", "Import data", "Shops & schedules", "Report for Claude", "Settings & updates"]
+CRM_PAGES = ["Dashboard", "Tasks", "This week", "Listings", "Photos", "Competitor tags", "Orders & sales", "Customers", "Sheets", "Import data", "Shops & schedules", "Report for Claude", "Settings & updates"]
 NAV = [("WORK", ["Dashboard", "Tasks", "This week"]),
-       ("SHOP DATA", ["Listings", "Photos", "Orders & sales", "Customers", "Sheets"]),
+       ("SHOP DATA", ["Listings", "Photos", "Competitor tags", "Orders & sales", "Customers", "Sheets"]),
        ("SETUP", ["Import data", "Shops & schedules", "Report for Claude", "Settings & updates"])]
 
 
@@ -953,7 +953,7 @@ class CRM:
                 b.configure(fg_color="transparent", text_color=C["muted"], font=F(13))
 
     def show(self, name):
-        if name in CRM_PAGES and name != "Settings & updates" and not self.connected():
+        if name in CRM_PAGES and name not in ("Settings & updates", "Competitor tags") and not self.connected():
             name = "Settings & updates"
         if name == "Shops & schedules" and self.view != name:
             self._draft = None
@@ -1896,6 +1896,135 @@ class CRM:
     # ---------- photos
     def photo_root(self, sid):
         return (self.cfg.get("photo_folders") or {}).get(sid) or ""
+
+
+    # ---------------- Competitor tags (Etsy Open API v3, read-only)
+    def _etsy_keys(self):
+        cfg_app = getattr(self.app, "config", {}) or {}
+        k = (self.cfg.get("etsy_keystring") or cfg_app.get("etsy_api_key") or "").strip()
+        sct = (self.cfg.get("etsy_shared_secret") or cfg_app.get("etsy_shared_secret") or "").strip()
+        return k, sct
+
+    def _etsy_get(self, path, params=None):
+        k, sct = self._etsy_keys()
+        if not k or not sct:
+            raise CrmError("Add your Etsy API keystring and shared secret first (top of this page).")
+        r = requests.get("https://openapi.etsy.com/v3/application" + path, params=params or {}, timeout=25,
+                         headers={"x-api-key": f"{k}:{sct}", "Accept": "application/json"})
+        if r.status_code == 403 or r.status_code == 401:
+            raise CrmError("Etsy refused the API key. Check the keystring and shared secret on your Etsy developer page.")
+        if r.status_code == 404:
+            return None
+        if r.status_code >= 400:
+            raise CrmError(f"Etsy API error {r.status_code}: {r.text[:200]}")
+        return r.json()
+
+    @staticmethod
+    def _ct_row(l):
+        pr = l.get("price") or {}
+        try:
+            price = f'{pr.get("amount", 0) / (pr.get("divisor") or 100):.2f} {pr.get("currency_code", "")}'
+        except Exception:
+            price = ""
+        return dict(id=str(l.get("listing_id", "")), title=l.get("title", ""), tags=[t.strip() for t in (l.get("tags") or [])],
+                    price=price, favs=l.get("num_favorers", ""), views=l.get("views", ""), url=l.get("url") or f'https://www.etsy.com/listing/{l.get("listing_id", "")}')
+
+    def ct_run(self, mode):
+        text = (self._ct_box.get("1.0", "end") if getattr(self, "_ct_box", None) else "").strip()
+        self._ct_input = text
+        if not text:
+            self.toast("Paste listing links or type a search first", bad=True); return
+        if mode == "links":
+            ids = []
+            for line in text.splitlines():
+                m = re.search(r"listing/(\d+)", line) or re.fullmatch(r"\s*(\d{6,})\s*", line)
+                if m and m.group(1) not in ids:
+                    ids.append(m.group(1))
+            if not ids:
+                self.toast("No Etsy listing links found. Paste links like etsy.com/listing/123456789/...", bad=True); return
+
+            def work():
+                rows, missing = [], []
+                for i in ids[:50]:
+                    j = self._etsy_get(f"/listings/{i}")
+                    (rows.append(self._ct_row(j)) if j else missing.append(i))
+                    time.sleep(0.25)
+                return dict(kind="links", q=f"{len(ids)} links", rows=rows, missing=missing)
+        else:
+            q = " ".join(text.split())
+
+            def work():
+                j = self._etsy_get("/listings/active", dict(keywords=q, limit=25, sort_on="score")) or {}
+                return dict(kind="search", q=q, rows=[self._ct_row(x) for x in j.get("results", [])], missing=[])
+
+        def done(res):
+            self._ct_res = res; self.lbl_sync.configure(text="Done")
+            self.render()
+        self.bg(work, done, busy="Asking Etsy...")
+
+    def pg_competitor_tags(self):
+        p = self.page()
+        self.head(p, "Competitor tags", "See the exact title and 13 tags of any Etsy listing, or of the top listings for a search. "
+                                       "It uses your own Etsy API key and only reads public data. Nothing is changed on Etsy.")
+        k, sct = self._etsy_keys()
+        kc = self.card(p, accent=None if (k and sct) else C["yellow"])
+        ctk.CTkLabel(kc, text="Etsy API key" + ("  ✓ saved" if (k and sct) else "  (needed once)"), font=F(14, "bold"), anchor="w").pack(fill="x")
+        if not (k and sct):
+            ctk.CTkLabel(kc, text="Find both on etsy.com/developers/your-apps under your app (storemind-analytics). They stay only on this laptop.",
+                         font=F(12), text_color=C["muted"], anchor="w", wraplength=820, justify="left").pack(fill="x", pady=(2, 6))
+        row = ctk.CTkFrame(kc, fg_color="transparent"); row.pack(fill="x", pady=(4, 0))
+        ek = ctk.CTkEntry(row, placeholder_text="Keystring", width=300, show="•"); ek.pack(side="left")
+        es = ctk.CTkEntry(row, placeholder_text="Shared secret", width=220, show="•"); es.pack(side="left", padx=8)
+        if k:
+            ek.insert(0, k)
+        if sct:
+            es.insert(0, sct)
+
+        def save_keys():
+            self.cfg["etsy_keystring"] = ek.get().strip(); self.cfg["etsy_shared_secret"] = es.get().strip(); save_cfg(self.cfg)
+            self.toast("Etsy API key saved on this laptop"); self.render()
+        self.btn(row, "Save", save_keys, "primary", small=True).pack(side="left")
+
+        c = self.card(p)
+        ctk.CTkLabel(c, text="Paste Etsy listing links (one per line), or type a search like: girls christmas dress pattern", font=F(13), text_color=C["muted"], anchor="w").pack(fill="x")
+        self._ct_box = ctk.CTkTextbox(c, height=110, font=F(12, mono=True))
+        self._ct_box.pack(fill="x", pady=(6, 8))
+        if getattr(self, "_ct_input", ""):
+            self._ct_box.insert("1.0", self._ct_input)
+        act = ctk.CTkFrame(c, fg_color="transparent"); act.pack(fill="x")
+        self.btn(act, "Get tags of these links", lambda: self.ct_run("links"), "primary").pack(side="left")
+        self.btn(act, "Search: top 25 listings", lambda: self.ct_run("search")).pack(side="left", padx=8)
+
+        res = getattr(self, "_ct_res", None)
+        if not res:
+            self.empty(p, "Results show here: every listing's title and tags, plus the tags that competitors use most, ready to copy."); return
+        rows = res["rows"]
+        from collections import Counter
+        cnt = Counter(t.lower() for r in rows for t in r["tags"])
+        self.section(p, f'Most used tags · {res["q"]}', len(cnt))
+        top = cnt.most_common(40)
+        tc = self.card(p)
+        ctk.CTkLabel(tc, text=", ".join(f"{t} ({n})" for t, n in top) or "No tags returned.", font=F(12, mono=True), anchor="w", wraplength=880, justify="left").pack(fill="x")
+        b = ctk.CTkFrame(tc, fg_color="transparent"); b.pack(fill="x", pady=(8, 0))
+        self.btn(b, "Copy top 13 tags", lambda: self.copy(", ".join(t for t, _ in top[:13]), "Top 13 tags copied"), small=True).pack(side="left")
+        self.btn(b, "Copy all titles", lambda: self.copy("\n".join(r["title"] for r in rows), "Titles copied"), small=True).pack(side="left", padx=8)
+        if res.get("missing"):
+            ctk.CTkLabel(tc, text="Not found (sold out, removed or private): " + ", ".join(res["missing"]), font=F(11, mono=True), text_color=C["warn"], anchor="w").pack(fill="x", pady=(6, 0))
+        self.section(p, "Listings", len(rows))
+        cols = [("title", "Title", 420, "w"), ("price", "Price", 90, "e"), ("favs", "Favs", 60, "e"), ("views", "Views", 70, "e"), ("tags", "Tags", 520, "w")]
+        data = [(r["id"], (r["title"], r["price"], r["favs"], r["views"], ", ".join(r["tags"])), None) for r in rows]
+        by = {r["id"]: r for r in rows}
+        wrap, tv = self.table(p, cols, data, on_open=lambda iid: __import__("webbrowser").open(by[iid]["url"]), height=min(18, max(4, len(rows))))
+        wrap.pack(fill="both", padx=18, pady=5)
+        a2 = ctk.CTkFrame(p, fg_color="transparent"); a2.pack(fill="x", padx=18, pady=(0, 12))
+
+        def copy_sel():
+            iid = tv.focus()
+            if not iid:
+                self.toast("Click a listing first", bad=True); return
+            self.copy(", ".join(by[iid]["tags"]), "Tags copied")
+        self.btn(a2, "Copy tags of selected listing", copy_sel, small=True).pack(side="left")
+        ctk.CTkLabel(a2, text="Double-click a row to open it on Etsy.", font=F(11), text_color=C["faint"]).pack(side="left", padx=10)
 
     def pg_photos(self):
         p = self.page()
