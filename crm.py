@@ -11,7 +11,7 @@ Data lives in your Supabase project (same tables as setup/supabase-setup.sql), s
 sees the same records. Updates: app.py downloads the newest app.py + crm.py from GitHub on every
 start, so "Refresh App" is all you need after Claude changes something.
 """
-CRM_VERSION = "1.5.0"
+CRM_VERSION = "1.5.1"
 
 import os
 import sys
@@ -1117,7 +1117,8 @@ class CRM:
 
     # ---------------- page plumbing
     def tasks_in(self):
-        return [t for t in self.st.tasks.values() if self.shop == "all" or t.get("shop") == self.shop or not t.get("shop")]
+        hid = set(self.cfg.get("hidden_shops") or [])
+        return [t for t in self.st.tasks.values() if (self.shop == "all" and t.get("shop") not in hid) or t.get("shop") == self.shop or not t.get("shop")]
 
     def scope(self):
         return "All shops" if self.shop == "all" else self.st.shop_name(self.shop)
@@ -1511,6 +1512,8 @@ class CRM:
         for s in self.st.shop_list():
             if self.shop != "all" and s["id"] != self.shop:
                 continue
+            if self.shop == "all" and s["id"] in set(self.cfg.get("hidden_shops") or []):
+                continue  # this shop is run by someone else; open it from the shop menu to see it
             for i, sc in enumerate(s.get("schedules") or []):
                 who = f'{s["name"]} · {sc.get("name")}'
                 if not sc.get("until"):
@@ -1530,10 +1533,10 @@ class CRM:
                     out.append(("info", f'{s["name"]}: Etsy data is {ago} days old', "Download Order Items CSV (this year) and Listings CSV from Etsy (Shop Manager › Settings › Options › Download Data) and import them.", [("Open Import data", lambda: self.show("Import data"))]))
             else:
                 out.append(("info", f'{s["name"]}: no Etsy data imported yet', "Import this shop's Order Items CSV and Listings CSV to see sales, listing health and customers.", [("Open Import data", lambda: self.show("Import data"))]))
-            rv = (self.cfg.get("review_dates") or {"PatternsByRish": "2026-12-06", "SewPatternsCo": "2026-12-06", "VianaDigitalStudio": "2026-12-12"}).get(s["name"])
+            rv = (self.cfg.get("review_dates") or {"PatternsByRish": "2026-12-06", "SewPatternsCo": "2026-12-06"}).get(s["name"])
             if rv and diff(rv, td) <= 2:
                 def _done(name=s["name"]):
-                    rd = dict(self.cfg.get("review_dates") or {"PatternsByRish": "2026-12-06", "SewPatternsCo": "2026-12-06", "VianaDigitalStudio": "2026-12-12"})
+                    rd = dict(self.cfg.get("review_dates") or {"PatternsByRish": "2026-12-06", "SewPatternsCo": "2026-12-06"})
                     rd[name] = add_days(today(), 30); self.cfg["review_dates"] = rd; save_cfg(self.cfg)
                     self.toast(f"Next review for {name}: {nice(rd[name])}"); self.render()
                 left_ = diff(rv, td)
@@ -2711,7 +2714,12 @@ Return JSON with keys alt, title, desc, tags, why:
             detail += f"\nUnknown shop ids: {', '.join(sorted(unk))}. Add these shops (same id) or the tasks only show under All shops."
         if errs:
             detail += "\nSkipped: " + "; ".join(errs)
-        return dict(plan=str(data.get("plan") if isinstance(data, dict) else "Imported plan") or "Imported plan", tasks=ok, settings=sett,
+        extra = data if isinstance(data, dict) else {}
+        rm = [str(i) for i in (extra.get("removeTasks") or []) if i]
+        hide = [str(i) for i in (extra.get("hideShops") or []) if i]
+        if rm:
+            detail += f"\n{len(rm)} old task(s) will be removed."
+        return dict(remove=rm, hide=hide, plan=str(data.get("plan") if isinstance(data, dict) else "Imported plan") or "Imported plan", tasks=ok, settings=sett,
                                  title=f'{(data.get("plan") if isinstance(data, dict) else None) or "Plan"}: {len(ok)} valid task{"s" if len(ok) != 1 else ""}', detail=detail, warn=bool(errs or unk))
 
     def check_plan(self, text):
@@ -2743,6 +2751,13 @@ Return JSON with keys alt, title, desc, tags, why:
 
         if rows:
             self.sb.upsert("tasks", rows)
+        for tid in pp.get("remove") or []:
+            if tid in self.st.tasks:
+                self.sb.delete("tasks", {"id": tid})
+        if pp.get("hide"):
+            hs = set(self.cfg.get("hidden_shops") or [])
+            hs.update(self._shop_key(h) for h in pp["hide"])
+            self.cfg["hidden_shops"] = sorted(hs); save_cfg(self.cfg)
         if True:
             if pp["settings"]:
                 shops = {s["id"]: dict(s) for s in self.st.shops}
@@ -2792,7 +2807,7 @@ Return JSON with keys alt, title, desc, tags, why:
             return out
         for f in sorted((f for f in files if isinstance(f, dict)), key=lambda f: f.get("name", "")):
             name = f.get("name", "")
-            if not name.endswith(".json") or name in done or not f.get("download_url"):
+            if not name.endswith((".json", ".cjson")) or name in done or not f.get("download_url"):
                 continue
             try:
                 data = requests.get(f["download_url"], timeout=30).json()

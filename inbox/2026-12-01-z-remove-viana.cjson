@@ -1,0 +1,20 @@
+{
+ "plan": "Claude plan 1-14 Dec 2026 (Rish + Sew)",
+ "removeTasks": [
+  "p1-v-xmas-1",
+  "p1-v-xmas-2",
+  "p1-v-slow-1",
+  "p1-v-slow-2",
+  "p1-v-slow-3",
+  "p1-v-zero-1",
+  "p1-v-zero-2",
+  "p1-v-zero-3",
+  "p1-v-croc",
+  "p1-csv-viana",
+  "p1-bun17"
+ ],
+ "hideShops": [
+  "VianaDigitalStudio"
+ ],
+ "tasks": []
+}

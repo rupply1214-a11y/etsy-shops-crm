@@ -1,5 +1,5 @@
 {
- "plan": "Claude plan 1-14 Dec 2026",
+ "plan": "Claude plan 1-14 Dec 2026 (Rish + Sew)",
  "settings": {
   "shops": [
    {
@@ -20,150 +20,6 @@
   ]
  },
  "tasks": [
-  {
-   "id": "p1-v-xmas-1",
-   "shop": "VianaDigitalStudio",
-   "title": "Viana: apply new content, Christmas & winter 1-10 of 20",
-   "area": "listing",
-   "due": "2026-12-01",
-   "priority": 1,
-   "steps": "Why: Christmas buyers search right now, only until about 15 Dec. Every day these wait is lost sales.\n1. Open the Viana Listing Desk: https://claude.ai/artifact/JgiT9stPQCqBthm4K6CREV\n2. Open the group \"Christmas & winter\" and do items 1 to 10.\n3. For each one, in Etsy: paste the new title, the description start (keep the rest of the old description below it), the 13 tags and the alt text on the first photo. Save.\n4. Tick it in the desk so you know where you stopped.\n5. Mark this task Done. If you could not finish, write in the note which SKU you stopped at.",
-   "copy": [
-    {
-     "label": "SKUs in this batch",
-     "text": "V117, V115, V174, V190, V152, V099, V146, BUN16, BUN15, V232"
-    }
-   ],
-   "sku": "V117, V115, V174, V190, V152, V099, V146, BUN16, BUN15, V232"
-  },
-  {
-   "id": "p1-v-xmas-2",
-   "shop": "VianaDigitalStudio",
-   "title": "Viana: apply new content, Christmas & winter 11-20 of 20",
-   "area": "listing",
-   "due": "2026-12-02",
-   "priority": 1,
-   "steps": "Why: Second half of the Christmas group. Finish before the weekend so Etsy has time to re-rank them.\n1. Open the Viana Listing Desk: https://claude.ai/artifact/JgiT9stPQCqBthm4K6CREV\n2. Open the group \"Christmas & winter\" and do items 11 to 20.\n3. For each one, in Etsy: paste the new title, the description start (keep the rest of the old description below it), the 13 tags and the alt text on the first photo. Save.\n4. Tick it in the desk so you know where you stopped.\n5. Mark this task Done. If you could not finish, write in the note which SKU you stopped at.",
-   "copy": [
-    {
-     "label": "SKUs in this batch",
-     "text": "V118, V090, V085, V211, V084, V203, BUN12, V074, BUN08, V192"
-    }
-   ],
-   "sku": "V118, V090, V085, V211, V084, V203, BUN12, V074, BUN08, V192"
-  },
-  {
-   "id": "p1-v-slow-1",
-   "shop": "VianaDigitalStudio",
-   "title": "Viana: apply new content, Slowed bestsellers 1-10 of 29",
-   "area": "listing",
-   "due": "2026-12-03",
-   "priority": 2,
-   "steps": "Why: These sold well before and then stopped. New buyer words bring them back into search.\n1. Open the Viana Listing Desk: https://claude.ai/artifact/JgiT9stPQCqBthm4K6CREV\n2. Open the group \"Slowed bestsellers\" and do items 1 to 10.\n3. For each one, in Etsy: paste the new title, the description start (keep the rest of the old description below it), the 13 tags and the alt text on the first photo. Save.\n4. Tick it in the desk so you know where you stopped.\n5. Mark this task Done. If you could not finish, write in the note which SKU you stopped at.",
-   "copy": [
-    {
-     "label": "SKUs in this batch",
-     "text": "V054, V053, V056, V060, V065, V108, V063, V057, V062, V089"
-    }
-   ],
-   "sku": "V054, V053, V056, V060, V065, V108, V063, V057, V062, V089"
-  },
-  {
-   "id": "p1-v-slow-2",
-   "shop": "VianaDigitalStudio",
-   "title": "Viana: apply new content, Slowed bestsellers 11-20 of 29",
-   "area": "listing",
-   "due": "2026-12-04",
-   "priority": 2,
-   "steps": "Why: Same group, next 10.\n1. Open the Viana Listing Desk: https://claude.ai/artifact/JgiT9stPQCqBthm4K6CREV\n2. Open the group \"Slowed bestsellers\" and do items 11 to 20.\n3. For each one, in Etsy: paste the new title, the description start (keep the rest of the old description below it), the 13 tags and the alt text on the first photo. Save.\n4. Tick it in the desk so you know where you stopped.\n5. Mark this task Done. If you could not finish, write in the note which SKU you stopped at.",
-   "copy": [
-    {
-     "label": "SKUs in this batch",
-     "text": "V112, V098, V078, BUN04, V064, V066, V096, V101, V075, V073"
-    }
-   ],
-   "sku": "V112, V098, V078, BUN04, V064, V066, V096, V101, V075, V073"
-  },
-  {
-   "id": "p1-v-slow-3",
-   "shop": "VianaDigitalStudio",
-   "title": "Viana: apply new content, Slowed bestsellers 21-29 of 29",
-   "area": "listing",
-   "due": "2026-12-05",
-   "priority": 2,
-   "steps": "Why: Last 9 of the slowed bestsellers.\n1. Open the Viana Listing Desk: https://claude.ai/artifact/JgiT9stPQCqBthm4K6CREV\n2. Open the group \"Slowed bestsellers\" and do items 21 to 29.\n3. For each one, in Etsy: paste the new title, the description start (keep the rest of the old description below it), the 13 tags and the alt text on the first photo. Save.\n4. Tick it in the desk so you know where you stopped.\n5. Mark this task Done. If you could not finish, write in the note which SKU you stopped at.",
-   "copy": [
-    {
-     "label": "SKUs in this batch",
-     "text": "V093, V072, V227, V055, V209, V221, V210, V092, V128"
-    }
-   ],
-   "sku": "V093, V072, V227, V055, V209, V221, V210, V092, V128"
-  },
-  {
-   "id": "p1-v-zero-1",
-   "shop": "VianaDigitalStudio",
-   "title": "Viana: apply new content, Zero sales 1-9 of 26",
-   "area": "listing",
-   "due": "2026-12-08",
-   "priority": 2,
-   "steps": "Why: These never sold. Full new content gives them a fresh start in search.\n1. Open the Viana Listing Desk: https://claude.ai/artifact/JgiT9stPQCqBthm4K6CREV\n2. Open the group \"Zero sales\" and do items 1 to 9.\n3. For each one, in Etsy: paste the new title, the description start (keep the rest of the old description below it), the 13 tags and the alt text on the first photo. Save.\n4. Tick it in the desk so you know where you stopped.\n5. Mark this task Done. If you could not finish, write in the note which SKU you stopped at.",
-   "copy": [
-    {
-     "label": "SKUs in this batch",
-     "text": "V185, V172, V151, V126, V166, BUN14, V197, V104, BUN11"
-    }
-   ],
-   "sku": "V185, V172, V151, V126, V166, BUN14, V197, V104, BUN11"
-  },
-  {
-   "id": "p1-v-zero-2",
-   "shop": "VianaDigitalStudio",
-   "title": "Viana: apply new content, Zero sales 10-18 of 26",
-   "area": "listing",
-   "due": "2026-12-09",
-   "priority": 2,
-   "steps": "Why: Same group, next 9.\n1. Open the Viana Listing Desk: https://claude.ai/artifact/JgiT9stPQCqBthm4K6CREV\n2. Open the group \"Zero sales\" and do items 10 to 18.\n3. For each one, in Etsy: paste the new title, the description start (keep the rest of the old description below it), the 13 tags and the alt text on the first photo. Save.\n4. Tick it in the desk so you know where you stopped.\n5. Mark this task Done. If you could not finish, write in the note which SKU you stopped at.",
-   "copy": [
-    {
-     "label": "SKUs in this batch",
-     "text": "BUN13, V189, BUN05, BUN07, V180, V076, V069, V071, V149"
-    }
-   ],
-   "sku": "BUN13, V189, BUN05, BUN07, V180, V076, V069, V071, V149"
-  },
-  {
-   "id": "p1-v-zero-3",
-   "shop": "VianaDigitalStudio",
-   "title": "Viana: apply new content, Zero sales 19-26 of 26",
-   "area": "listing",
-   "due": "2026-12-10",
-   "priority": 2,
-   "steps": "Why: Last 8 of the zero-sales group.\n1. Open the Viana Listing Desk: https://claude.ai/artifact/JgiT9stPQCqBthm4K6CREV\n2. Open the group \"Zero sales\" and do items 19 to 26.\n3. For each one, in Etsy: paste the new title, the description start (keep the rest of the old description below it), the 13 tags and the alt text on the first photo. Save.\n4. Tick it in the desk so you know where you stopped.\n5. Mark this task Done. If you could not finish, write in the note which SKU you stopped at.",
-   "copy": [
-    {
-     "label": "SKUs in this batch",
-     "text": "V088, V201, V097, V109, V070, V158, BUN10, V095"
-    }
-   ],
-   "sku": "V088, V201, V097, V109, V070, V158, BUN10, V095"
-  },
-  {
-   "id": "p1-v-croc",
-   "shop": "VianaDigitalStudio",
-   "title": "Viana: apply new content, Crochet & printables 1-11 of 11",
-   "area": "listing",
-   "due": "2026-12-11",
-   "priority": 3,
-   "steps": "Why: Crochet and printable listings. Lowest priority, so they come last.\n1. Open the Viana Listing Desk: https://claude.ai/artifact/JgiT9stPQCqBthm4K6CREV\n2. Open the group \"Crochet & printables\" and do items 1 to 11.\n3. For each one, in Etsy: paste the new title, the description start (keep the rest of the old description below it), the 13 tags and the alt text on the first photo. Save.\n4. Tick it in the desk so you know where you stopped.\n5. Mark this task Done. If you could not finish, write in the note which SKU you stopped at.",
-   "copy": [
-    {
-     "label": "SKUs in this batch",
-     "text": "V001, V026, V038, V039, V041, V231, V005, V160, V161, V162, V165"
-    }
-   ],
-   "sku": "V001, V026, V038, V039, V041, V231, V005, V160, V161, V162, V165"
-  },
   {
    "id": "p1-reel-rl44",
    "shop": "PatternsByRish",
@@ -373,22 +229,6 @@
    "sku": ""
   },
   {
-   "id": "p1-csv-viana",
-   "shop": "VianaDigitalStudio",
-   "title": "Viana orders check: download CSVs, import, send to Claude",
-   "area": "data",
-   "due": "2026-12-12",
-   "priority": 1,
-   "steps": "Why: first check of the Viana changes (Christmas group went live 1-2 Dec).\n1. In Etsy (VianaDigitalStudio): download Listings CSV and Order Items CSV.\n2. In the CRM: Import data > import both into VianaDigitalStudio.\n3. Send both files to Claude with the message from Copy.\n4. Mark Done.",
-   "copy": [
-    {
-     "label": "Message for Claude",
-     "text": "12 Dec Viana check: here are the VianaDigitalStudio Listings and Order Items CSVs. Please check what changed after the new content and tell me what to do next."
-    }
-   ],
-   "sku": ""
-  },
-  {
    "id": "p1-pin-file5",
    "shop": "PatternsByRish",
    "title": "Pinterest File 5 (10-23 Dec): get it from Claude",
@@ -414,17 +254,6 @@
    "steps": "1. If you already pinned BUN033, just mark Done.\n2. Otherwise: pin the BUN033 post image and the BUN033 reel on Pinterest with the Pinterest text Claude gave you, linked to the Etsy listing.",
    "copy": [],
    "sku": ""
-  },
-  {
-   "id": "p1-bun17",
-   "shop": "VianaDigitalStudio",
-   "title": "Viana BUN17: put Claude's new content on Etsy (skip if done)",
-   "area": "listing",
-   "due": "2026-12-01",
-   "priority": 2,
-   "steps": "1. If BUN17 already has the new title and tags, mark Done.\n2. Otherwise paste the title, description start, 13 tags and alt text Claude gave you on 1 Dec into the BUN17 listing and save.",
-   "copy": [],
-   "sku": "BUN17"
   },
   {
    "id": "p1-tips-next",
