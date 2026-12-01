@@ -11,7 +11,7 @@ Data lives in your Supabase project (same tables as setup/supabase-setup.sql), s
 sees the same records. Updates: app.py downloads the newest app.py + crm.py from GitHub on every
 start, so "Refresh App" is all you need after Claude changes something.
 """
-CRM_VERSION = "1.3.3"
+CRM_VERSION = "1.4.0"
 
 import os
 import sys
@@ -850,9 +850,9 @@ class PhotoSync:
 
 
 # ------------------------------------------------------------------ the CRM UI
-CRM_PAGES = ["Dashboard", "Tasks", "This week", "Listings", "Photos", "Competitor tags", "Orders & sales", "Customers", "Sheets", "Import data", "Shops & schedules", "Report for Claude", "Settings & updates"]
+CRM_PAGES = ["Dashboard", "Tasks", "This week", "New listing", "Listings", "Photos", "Competitor tags", "Orders & sales", "Customers", "Sheets", "Import data", "Shops & schedules", "Report for Claude", "Settings & updates"]
 NAV = [("WORK", ["Dashboard", "Tasks", "This week"]),
-       ("SHOP DATA", ["Listings", "Photos", "Competitor tags", "Orders & sales", "Customers", "Sheets"]),
+       ("SHOP DATA", ["New listing", "Listings", "Photos", "Competitor tags", "Orders & sales", "Customers", "Sheets"]),
        ("SETUP", ["Import data", "Shops & schedules", "Report for Claude", "Settings & updates"])]
 
 
@@ -965,7 +965,7 @@ class CRM:
                 b.configure(fg_color="transparent", text_color=C["muted"], font=F(13))
 
     def show(self, name):
-        if name in CRM_PAGES and name not in ("Settings & updates", "Competitor tags") and not self.connected():
+        if name in CRM_PAGES and name not in ("Settings & updates", "Competitor tags", "New listing") and not self.connected():
             name = "Settings & updates"
         if name == "Shops & schedules" and self.view != name:
             self._draft = None
@@ -1524,6 +1524,18 @@ class CRM:
                     out.append(("info", f'{s["name"]}: Etsy data is {ago} days old', "Download Order Items CSV (this year) and Listings CSV from Etsy (Shop Manager › Settings › Options › Download Data) and import them.", [("Open Import data", lambda: self.show("Import data"))]))
             else:
                 out.append(("info", f'{s["name"]}: no Etsy data imported yet', "Import this shop's Order Items CSV and Listings CSV to see sales, listing health and customers.", [("Open Import data", lambda: self.show("Import data"))]))
+            rv = (self.cfg.get("review_dates") or {"PatternsByRish": "2026-12-06", "SewPatternsCo": "2026-12-06", "VianaDigitalStudio": "2026-12-12"}).get(s["name"])
+            if rv and diff(rv, td) <= 2:
+                def _done(name=s["name"]):
+                    rd = dict(self.cfg.get("review_dates") or {"PatternsByRish": "2026-12-06", "SewPatternsCo": "2026-12-06", "VianaDigitalStudio": "2026-12-12"})
+                    rd[name] = add_days(today(), 30); self.cfg["review_dates"] = rd; save_cfg(self.cfg)
+                    self.toast(f"Next review for {name}: {nice(rd[name])}"); self.render()
+                left_ = diff(rv, td)
+                when = "today" if left_ == 0 else (f"in {left_} day{'s' if left_ > 1 else ''}" if left_ > 0 else f"{-left_} day{'s' if left_ < -1 else ''} ago")
+                out.append(("bad" if left_ < 0 else "warn", f'{s["name"]}: files for Claude are due {when} ({nice(rv)})',
+                            "On Etsy: Shop Manager › Settings › Options › Download Data. Download the Listings CSV and the Order Items CSV (this year). "
+                            "Send both files to Claude in the chat. Then click Done, sent.",
+                            [("Done, sent", _done), ("Open Import data", lambda: self.show("Import data"))]))
             ls = [l for l in self.st.listings if l["shop"] == s["id"] and l.get("active") is not False]
             if ls and s["id"] in self.st.idx["last"]:
                 stt = [listing_stats(self.st, l, td)["status"] for l in ls]
@@ -1915,6 +1927,220 @@ class CRM:
     def photo_root(self, sid):
         return (self.cfg.get("photo_folders") or {}).get(sid) or ""
 
+
+    # ---------------- New listing: thumbnail -> research -> content (Gemini + Etsy API)
+    NL_SHOPS = ["PatternsByRish", "SewPatternsCo", "VianaDigitalStudio"]
+    NL_MODELS = ["gemini-3.6-flash", "gemini-3.5-flash", "gemini-2.5-flash"]
+
+    def _gemini_key(self):
+        cfg_app = getattr(self.app, "config", {}) or {}
+        return (self.cfg.get("gemini_api_key") or cfg_app.get("gemini_api_key") or "").strip()
+
+    def _gemini(self, parts, want_json=True):
+        import google.generativeai as genai
+        genai.configure(api_key=self._gemini_key())
+        last = None
+        for m in self.NL_MODELS:
+            try:
+                model = genai.GenerativeModel(m)
+                r = model.generate_content(parts, generation_config={"temperature": 0.3, **({"response_mime_type": "application/json"} if want_json else {})})
+                t = (r.text or "").strip()
+                if want_json:
+                    t = re.sub(r"^```(?:json)?|```$", "", t.strip(), flags=re.M).strip()
+                    return json.loads(t)
+                return t
+            except Exception as e:  # try the next model
+                last = e
+        raise CrmError(f"Gemini did not answer: {last}")
+
+    @staticmethod
+    def nl_check(c):
+        errs = []
+        w = [x for x in re.split(r"[\s,]+", c.get("title", "")) if x and x != "&"]
+        lw = [x.lower().strip(".") for x in w]
+        if len(w) > 14: errs.append(f"title has {len(w)} words (max 14)")
+        d = sorted({x for x in lw if lw.count(x) > 1})
+        if d: errs.append("title repeats: " + ", ".join(d))
+        tg = c.get("tags") or []
+        if len(tg) != 13: errs.append(f"{len(tg)} tags (need 13)")
+        lg = [t for t in tg if len(t) > 20]
+        if lg: errs.append("tags over 20 characters: " + ", ".join(lg))
+        bad = [t for t in tg if re.search(r"\b(a4|a0|letter|digital pattern)\b", t.lower()) or t.lower().strip() == "sewing pattern"]
+        if bad: errs.append("tags not allowed: " + ", ".join(bad))
+        if not (c.get("desc", "").strip().startswith(c.get("title", "").strip())): errs.append("description must start with the title")
+        return errs
+
+    def nl_run(self):
+        img = getattr(self, "_nl_img", "")
+        shop = getattr(self, "_nl_shop", self.NL_SHOPS[0])
+        note = self._nl_note.get("1.0", "end").strip() if getattr(self, "_nl_note", None) else ""
+        self._nl_note_txt = note
+        if not img or not os.path.exists(img):
+            self.toast("Choose the thumbnail first", bad=True); return
+        if not self._gemini_key():
+            self.toast("Add your Gemini API key first (top of this page)", bad=True); return
+        k, sct = self._etsy_keys()
+        if not (k and sct):
+            self.toast("Add your Etsy API key on the Competitor tags page first", bad=True); return
+        self._nl_res = None; self._nl_busy = "Reading the thumbnail..."; self.render()
+
+        def step(msg):
+            self._nl_busy = msg
+            self.app.after(0, lambda: self.view == "New listing" and self.render())
+
+        def work():
+            from PIL import Image as PILImage
+            im = PILImage.open(img); im.thumbnail((1600, 1600))
+            look = self._gemini([
+                "You are looking at an Etsy listing thumbnail for a PDF sewing pattern. Read it carefully. Return JSON with keys: "
+                "garment (short name, e.g. 'girls dress pattern bundle', 'womens halter maxi dress'), audience (women/men/girls/boys/kids/baby/family), "
+                "sizes (exactly as written on the image, e.g. 'XS-5XL' or '2-14'), count (number of patterns if a bundle, else 1), "
+                "features (list of visible design details: neckline, sleeves, length, fit, pockets, collar, tiers, closures, colours, fabric look), "
+                "season_fit (list of seasons/occasions this design truly suits), "
+                "queries (3 Etsy search phrases a buyer would type to find this exact pattern, 2-5 words each, all ending with 'pattern' or 'sewing pattern').", im])
+            seen, rows = set(), []
+            for q in (look.get("queries") or [look.get("garment", "sewing pattern")])[:3]:
+                step(f"Researching Etsy: {q}")
+                j = self._etsy_get("/listings/active", dict(keywords=q, limit=25, sort_on="score")) or {}
+                for x in j.get("results", []):
+                    r = self._ct_row(x)
+                    if r["id"] not in seen:
+                        seen.add(r["id"]); rows.append(r)
+                time.sleep(0.3)
+
+            def score(r):
+                try: return int(r["favs"] or 0) * 30 + int(r["views"] or 0)
+                except Exception: return 0
+            rows.sort(key=score, reverse=True)
+            top = rows[:15]
+            from collections import Counter
+            cnt = Counter(t.lower() for r in top for t in r["tags"])
+            comp = "\n".join(f'- TITLE: {r["title"]} | {r["favs"]} favourites, {r["views"]} views | TAGS: {", ".join(r["tags"])}' for r in top)
+            step("Writing your listing content...")
+            rules = f"""Write Etsy listing content for my PDF sewing pattern. Shop: {shop}. Today: {today()}.
+WHAT THE THUMBNAIL SHOWS: {json.dumps(look)}
+MY NOTE: {note or '-'}
+COMPETITOR RESEARCH (live Etsy, best sellers first, ranked by favourites and views):
+{comp}
+MOST USED COMPETITOR TAGS: {", ".join(f"{t} ({n})" for t, n in cnt.most_common(40))}
+
+Use the research as the main guide: follow the lead words and style of the strongest titles, reuse competitor tags that truly match MY design, never copy a title word for word, never use a word that does not describe my design. Seasonal or occasion words only if the design suits them.
+
+Return JSON with keys alt, title, desc, tags, why:
+- alt: one sentence: "[Woman/Girl/Man/Child] wearing a [colour] [key features] [garment]; PDF sewing pattern with technical sketches, sizes [sizes as on the thumbnail], A4, A0 and US Letter print files." (for a bundle describe the set).
+- title: "[Main Buyer Phrase] Sewing Pattern PDF, [feature], [feature], [feature or occasion], [sizes]". 14 words or fewer, NO word repeated, sizes exactly as on the thumbnail at the end (kids: e.g. "2-14").
+- desc: line 1 = the title word for word, blank line, "Sew a ..." 1-2 sentences of what it is and key features, blank line, fabric ideas and occasions, blank line, then exactly "Sizes XS–5XL · A4, A0 and US Letter · English instructions · Instant download" (kids: "Girls' sizes 2Y to 14Y · A4, A0 and US Letter · English instructions · Instant download", with the real sizes).
+- tags: list of exactly 13 strings, each 20 characters or fewer INCLUDING spaces, real buyer search phrases from the research, broad and long-tail mixed. Tag 12 = a plus size phrase if sizes reach 2XL or more (otherwise another strong phrase). Tag 13 = "pdf sewing pattern". Never A4/A0/Letter, never "digital pattern", never "sewing pattern" alone.
+- why: 2-3 short lines in simple Hinglish: which competitor words you used and why."""
+            c = self._gemini([rules])
+            if isinstance(c.get("tags"), str):
+                c["tags"] = [t.strip() for t in c["tags"].split(",") if t.strip()]
+            errs = self.nl_check(c)
+            if errs:
+                step("Fixing small mistakes...")
+                c2 = self._gemini([rules + "\n\nYOUR PREVIOUS ANSWER:\n" + json.dumps(c) + "\n\nIT BROKE THESE RULES, FIX ALL OF THEM AND RETURN THE FULL JSON AGAIN:\n- " + "\n- ".join(errs)])
+                if isinstance(c2.get("tags"), str):
+                    c2["tags"] = [t.strip() for t in c2["tags"].split(",") if t.strip()]
+                if len(self.nl_check(c2)) <= len(errs):
+                    c = c2
+            c["tags"] = [t for t in c.get("tags", []) if len(t) <= 20][:13]
+            c["problems"] = self.nl_check(c)
+            c["look"] = look; c["top"] = top[:8]; c["shop"] = shop
+            return c
+
+        def done(c):
+            self._nl_busy = ""; self._nl_res = c
+            try:
+                path = os.path.join(HERE, "listing_log.csv")
+                new = not os.path.exists(path)
+                with open(path, "a", newline="", encoding="utf-8") as f:
+                    w = csv.writer(f)
+                    if new:
+                        w.writerow(["date", "shop", "title", "tags"])
+                    w.writerow([today(), c["shop"], c.get("title", ""), ", ".join(c.get("tags", []))])
+            except Exception:
+                pass
+            self.lbl_sync.configure(text="Done"); self.render()
+
+        def fail(e, tb):
+            self._nl_busy = ""; self.fail(e, tb); self.render()
+        self.bg(work, done, fail, busy="Working...")
+
+    def pg_new_listing(self):
+        p = self.page()
+        self.head(p, "New listing", "Choose the thumbnail and the shop. The CRM reads the image, studies the best-selling Etsy listings for it, and writes the alt text, title, description start and 13 tags in your format.")
+        if not self._gemini_key():
+            kc = self.card(p, accent=C["yellow"])
+            ctk.CTkLabel(kc, text="Gemini API key (needed once, free)", font=F(14, "bold"), anchor="w").pack(fill="x")
+            ctk.CTkLabel(kc, text="Make one at aistudio.google.com/apikey with any of your Google accounts. It stays only on this laptop.", font=F(12), text_color=C["muted"], anchor="w").pack(fill="x", pady=(2, 6))
+            r = ctk.CTkFrame(kc, fg_color="transparent"); r.pack(fill="x")
+            ge = ctk.CTkEntry(r, placeholder_text="Gemini API key", width=420, show="•"); ge.pack(side="left")
+
+            def sv():
+                self.cfg["gemini_api_key"] = ge.get().strip(); save_cfg(self.cfg); self.toast("Gemini key saved"); self.render()
+            self.btn(r, "Save", sv, "primary", small=True).pack(side="left", padx=8)
+        c = self.card(p)
+        ctk.CTkLabel(c, text="1. Shop", font=F(13, "bold"), anchor="w").pack(fill="x")
+        shop = getattr(self, "_nl_shop", self.NL_SHOPS[0])
+        self.chips(c, [(s_, s_) for s_ in self.NL_SHOPS], shop, lambda v: (setattr(self, "_nl_shop", v), self.render())).pack(anchor="w", pady=(4, 10))
+        ctk.CTkLabel(c, text="2. Thumbnail", font=F(13, "bold"), anchor="w").pack(fill="x")
+        r = ctk.CTkFrame(c, fg_color="transparent"); r.pack(fill="x", pady=(4, 10))
+        img = getattr(self, "_nl_img", "")
+
+        def pick():
+            f_ = filedialog.askopenfilename(filetypes=[("Images", "*.jpg *.jpeg *.png *.webp")])
+            if f_:
+                self._nl_img = f_; self._nl_res = None; self.render()
+        self.btn(r, "Choose thumbnail...", pick).pack(side="left")
+        ctk.CTkLabel(r, text=os.path.basename(img) if img else "No image chosen", font=F(12, mono=True), text_color=C["ink"] if img else C["muted"]).pack(side="left", padx=10)
+        if img and os.path.exists(img):
+            try:
+                from PIL import Image as PILImage
+                pim = PILImage.open(img); pim.thumbnail((220, 220))
+                ctk.CTkLabel(c, text="", image=ctk.CTkImage(pim, size=pim.size)).pack(anchor="w", pady=(0, 8))
+            except Exception:
+                pass
+        ctk.CTkLabel(c, text="3. Anything special? (optional, e.g. 'bundle of 10' or 'sizes 2-14')", font=F(13, "bold"), anchor="w").pack(fill="x")
+        self._nl_note = ctk.CTkTextbox(c, height=50, font=F(12)); self._nl_note.pack(fill="x", pady=(4, 10))
+        if getattr(self, "_nl_note_txt", ""):
+            self._nl_note.insert("1.0", self._nl_note_txt)
+        busy = getattr(self, "_nl_busy", "")
+        if busy:
+            ctk.CTkLabel(c, text="⏳ " + busy, font=F(13, "bold"), text_color=C["yellow"], anchor="w").pack(fill="x")
+        else:
+            self.btn(c, "Make my listing content", self.nl_run, "primary").pack(anchor="w")
+        res = getattr(self, "_nl_res", None)
+        if not res:
+            return
+        if res.get("problems"):
+            i = self.card(p, accent=C["warn"])
+            ctk.CTkLabel(i, text="Check before using: " + "; ".join(res["problems"]), font=F(12), text_color=C["yellow"], anchor="w", wraplength=880, justify="left").pack(fill="x")
+        tg = res.get("tags", [])
+        title = res.get("title", "")
+        nw = len([x for x in re.split(r"[\s,]+", title) if x and x != "&"])
+        for label, text, extra in [("1. ALT TEXT", res.get("alt", ""), ""), ("2. TITLE", title, f"{nw} words"),
+                                    ("3. DESCRIPTION START", res.get("desc", ""), "replace only the top of your description"),
+                                    ("4. 13 TAGS", ", ".join(tg), f"{len(tg)} tags · longest {max([len(t) for t in tg] or [0])} characters")]:
+            i = self.card(p)
+            h = ctk.CTkFrame(i, fg_color="transparent"); h.pack(fill="x")
+            ctk.CTkLabel(h, text=label, font=F(13, "bold"), anchor="w").pack(side="left")
+            if extra:
+                ctk.CTkLabel(h, text="  " + extra, font=F(11, mono=True), text_color=C["muted"]).pack(side="left")
+            self.btn(h, "Copy", lambda t=text, l=label: self.copy(t, l.split(". ")[1].title() + " copied"), "primary", small=True).pack(side="right")
+            ctk.CTkLabel(i, text=text, font=F(12, mono=(label.startswith("4"))), anchor="w", wraplength=880, justify="left").pack(fill="x", pady=(6, 0))
+        if tg:
+            i = self.card(p)
+            ctk.CTkLabel(i, text="Tag lengths: " + " · ".join(f"{t} {len(t)}" for t in tg), font=F(11, mono=True), text_color=C["muted"], anchor="w", wraplength=880, justify="left").pack(fill="x")
+        if res.get("why"):
+            i = self.card(p)
+            ctk.CTkLabel(i, text="Kyun: " + str(res["why"]), font=F(12), anchor="w", wraplength=880, justify="left").pack(fill="x")
+        if res.get("top"):
+            self.section(p, "Best sellers it learned from", len(res["top"]))
+            for r_ in res["top"]:
+                i = self.card(p)
+                ctk.CTkLabel(i, text=r_["title"], font=F(12, "bold"), anchor="w", wraplength=880, justify="left").pack(fill="x")
+                ctk.CTkLabel(i, text=f'{r_["favs"]} favourites · {r_["views"]} views · {", ".join(r_["tags"])}', font=F(11, mono=True), text_color=C["muted"], anchor="w", wraplength=880, justify="left").pack(fill="x")
+        ctk.CTkFrame(p, height=30, fg_color="transparent").pack()
 
     # ---------------- Competitor tags (Etsy Open API v3, read-only)
     def _etsy_keys(self):
