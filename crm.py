@@ -11,7 +11,7 @@ Data lives in your Supabase project (same tables as setup/supabase-setup.sql), s
 sees the same records. Updates: app.py downloads the newest app.py + crm.py from GitHub on every
 start, so "Refresh App" is all you need after Claude changes something.
 """
-CRM_VERSION = "1.3.0"
+CRM_VERSION = "1.3.1"
 
 import os
 import sys
@@ -2011,20 +2011,16 @@ class CRM:
         if res.get("missing"):
             ctk.CTkLabel(tc, text="Not found (sold out, removed or private): " + ", ".join(res["missing"]), font=F(11, mono=True), text_color=C["warn"], anchor="w").pack(fill="x", pady=(6, 0))
         self.section(p, "Listings", len(rows))
-        cols = [("title", "Title", 420, "w"), ("price", "Price", 90, "e"), ("favs", "Favs", 60, "e"), ("views", "Views", 70, "e"), ("tags", "Tags", 520, "w")]
-        data = [(r["id"], (r["title"], r["price"], r["favs"], r["views"], ", ".join(r["tags"])), None) for r in rows]
-        by = {r["id"]: r for r in rows}
-        wrap, tv = self.table(p, cols, data, on_open=lambda iid: __import__("webbrowser").open(by[iid]["url"]), height=min(18, max(4, len(rows))))
-        wrap.pack(fill="both", padx=18, pady=5)
-        a2 = ctk.CTkFrame(p, fg_color="transparent"); a2.pack(fill="x", padx=18, pady=(0, 12))
-
-        def copy_sel():
-            iid = tv.focus()
-            if not iid:
-                self.toast("Click a listing first", bad=True); return
-            self.copy(", ".join(by[iid]["tags"]), "Tags copied")
-        self.btn(a2, "Copy tags of selected listing", copy_sel, small=True).pack(side="left")
-        ctk.CTkLabel(a2, text="Double-click a row to open it on Etsy.", font=F(11), text_color=C["faint"]).pack(side="left", padx=10)
+        for n, r in enumerate(rows, 1):
+            cc = self.card(p)
+            ctk.CTkLabel(cc, text=f'{n}. {r["title"]}', font=F(13, "bold"), anchor="w", wraplength=900, justify="left").pack(fill="x")
+            meta = f'{r["price"]}   ·   {r["favs"]} favourites' + (f'   ·   {r["views"]} views' if r["views"] not in ("", None) else "")
+            ctk.CTkLabel(cc, text=meta, font=F(11, mono=True), text_color=C["muted"], anchor="w").pack(fill="x", pady=(2, 4))
+            ctk.CTkLabel(cc, text=", ".join(r["tags"]) or "No tags", font=F(12, mono=True), text_color=C["yellow"], anchor="w", wraplength=900, justify="left").pack(fill="x")
+            bb = ctk.CTkFrame(cc, fg_color="transparent"); bb.pack(fill="x", pady=(8, 0))
+            self.btn(bb, "Copy tags", lambda r=r: self.copy(", ".join(r["tags"]), "Tags copied"), small=True).pack(side="left")
+            self.btn(bb, "Copy title", lambda r=r: self.copy(r["title"], "Title copied"), small=True).pack(side="left", padx=6)
+            self.btn(bb, "Open on Etsy", lambda r=r: __import__("webbrowser").open(r["url"]), "ghost", small=True).pack(side="left")
 
     def pg_photos(self):
         p = self.page()
