@@ -11,7 +11,7 @@ Data lives in your Supabase project (same tables as setup/supabase-setup.sql), s
 sees the same records. Updates: app.py downloads the newest app.py + crm.py from GitHub on every
 start, so "Refresh App" is all you need after Claude changes something.
 """
-CRM_VERSION = "1.4.0"
+CRM_VERSION = "1.4.1"
 
 import os
 import sys
@@ -1936,6 +1936,46 @@ class CRM:
         cfg_app = getattr(self.app, "config", {}) or {}
         return (self.cfg.get("gemini_api_key") or cfg_app.get("gemini_api_key") or "").strip()
 
+    def _claude_key(self):
+        return (self.cfg.get("anthropic_api_key") or "").strip()
+
+    def _claude(self, parts, want_json=True):
+        import base64, io
+        content = []
+        for x in parts:
+            if isinstance(x, str):
+                content.append({"type": "text", "text": x})
+            else:  # PIL image
+                buf = io.BytesIO(); x.convert("RGB").save(buf, "JPEG", quality=88)
+                content.append({"type": "image", "source": {"type": "base64", "media_type": "image/jpeg", "data": base64.b64encode(buf.getvalue()).decode()}})
+        if want_json:
+            content.append({"type": "text", "text": "Answer with the JSON object only, no other text."})
+        last = None
+        for m in ("claude-sonnet-5-5", "claude-opus-5-5"):
+            try:
+                r = requests.post("https://api.anthropic.com/v1/messages", timeout=180,
+                                  headers={"x-api-key": self._claude_key(), "anthropic-version": "2023-06-01", "content-type": "application/json"},
+                                  json={"model": m, "max_tokens": 3000, "messages": [{"role": "user", "content": content}]})
+                if r.status_code == 401:
+                    raise CrmError("Claude refused the API key. Check it on console.anthropic.com.")
+                if r.status_code >= 400:
+                    raise CrmError(f"Claude API error {r.status_code}: {r.text[:200]}")
+                t = "".join(b.get("text", "") for b in r.json().get("content", []) if b.get("type") == "text").strip()
+                if not want_json:
+                    return t
+                a, b = t.find("{"), t.rfind("}")
+                return json.loads(t[a:b + 1])
+            except CrmError as e:
+                if "refused" in str(e):
+                    raise
+                last = e
+            except Exception as e:
+                last = e
+        raise CrmError(f"Claude did not answer: {last}")
+
+    def _ai(self, parts, want_json=True):
+        return self._claude(parts, want_json) if self._claude_key() else self._gemini(parts, want_json)
+
     def _gemini(self, parts, want_json=True):
         import google.generativeai as genai
         genai.configure(api_key=self._gemini_key())
@@ -1977,8 +2017,8 @@ class CRM:
         self._nl_note_txt = note
         if not img or not os.path.exists(img):
             self.toast("Choose the thumbnail first", bad=True); return
-        if not self._gemini_key():
-            self.toast("Add your Gemini API key first (top of this page)", bad=True); return
+        if not (self._claude_key() or self._gemini_key()):
+            self.toast("Add your Claude API key first (top of this page)", bad=True); return
         k, sct = self._etsy_keys()
         if not (k and sct):
             self.toast("Add your Etsy API key on the Competitor tags page first", bad=True); return
@@ -1991,7 +2031,7 @@ class CRM:
         def work():
             from PIL import Image as PILImage
             im = PILImage.open(img); im.thumbnail((1600, 1600))
-            look = self._gemini([
+            look = self._ai([
                 "You are looking at an Etsy listing thumbnail for a PDF sewing pattern. Read it carefully. Return JSON with keys: "
                 "garment (short name, e.g. 'girls dress pattern bundle', 'womens halter maxi dress'), audience (women/men/girls/boys/kids/baby/family), "
                 "sizes (exactly as written on the image, e.g. 'XS-5XL' or '2-14'), count (number of patterns if a bundle, else 1), "
@@ -2032,13 +2072,13 @@ Return JSON with keys alt, title, desc, tags, why:
 - desc: line 1 = the title word for word, blank line, "Sew a ..." 1-2 sentences of what it is and key features, blank line, fabric ideas and occasions, blank line, then exactly "Sizes XS–5XL · A4, A0 and US Letter · English instructions · Instant download" (kids: "Girls' sizes 2Y to 14Y · A4, A0 and US Letter · English instructions · Instant download", with the real sizes).
 - tags: list of exactly 13 strings, each 20 characters or fewer INCLUDING spaces, real buyer search phrases from the research, broad and long-tail mixed. Tag 12 = a plus size phrase if sizes reach 2XL or more (otherwise another strong phrase). Tag 13 = "pdf sewing pattern". Never A4/A0/Letter, never "digital pattern", never "sewing pattern" alone.
 - why: 2-3 short lines in simple Hinglish: which competitor words you used and why."""
-            c = self._gemini([rules])
+            c = self._ai([rules])
             if isinstance(c.get("tags"), str):
                 c["tags"] = [t.strip() for t in c["tags"].split(",") if t.strip()]
             errs = self.nl_check(c)
             if errs:
                 step("Fixing small mistakes...")
-                c2 = self._gemini([rules + "\n\nYOUR PREVIOUS ANSWER:\n" + json.dumps(c) + "\n\nIT BROKE THESE RULES, FIX ALL OF THEM AND RETURN THE FULL JSON AGAIN:\n- " + "\n- ".join(errs)])
+                c2 = self._ai([rules + "\n\nYOUR PREVIOUS ANSWER:\n" + json.dumps(c) + "\n\nIT BROKE THESE RULES, FIX ALL OF THEM AND RETURN THE FULL JSON AGAIN:\n- " + "\n- ".join(errs)])
                 if isinstance(c2.get("tags"), str):
                     c2["tags"] = [t.strip() for t in c2["tags"].split(",") if t.strip()]
                 if len(self.nl_check(c2)) <= len(errs):
@@ -2068,17 +2108,20 @@ Return JSON with keys alt, title, desc, tags, why:
 
     def pg_new_listing(self):
         p = self.page()
-        self.head(p, "New listing", "Choose the thumbnail and the shop. The CRM reads the image, studies the best-selling Etsy listings for it, and writes the alt text, title, description start and 13 tags in your format.")
-        if not self._gemini_key():
-            kc = self.card(p, accent=C["yellow"])
-            ctk.CTkLabel(kc, text="Gemini API key (needed once, free)", font=F(14, "bold"), anchor="w").pack(fill="x")
-            ctk.CTkLabel(kc, text="Make one at aistudio.google.com/apikey with any of your Google accounts. It stays only on this laptop.", font=F(12), text_color=C["muted"], anchor="w").pack(fill="x", pady=(2, 6))
-            r = ctk.CTkFrame(kc, fg_color="transparent"); r.pack(fill="x")
-            ge = ctk.CTkEntry(r, placeholder_text="Gemini API key", width=420, show="•"); ge.pack(side="left")
+        self.head(p, "New listing", "Choose the thumbnail and the shop. Claude reads the image, studies the best-selling Etsy listings for it (live, with your Etsy API), and writes the alt text, title, description start and 13 tags in your format.")
+        kc = self.card(p, accent=None if self._claude_key() else C["yellow"])
+        ctk.CTkLabel(kc, text="Claude API key" + ("  ✓ saved — content is written by Claude" if self._claude_key() else "  (needed once)"), font=F(14, "bold"), anchor="w").pack(fill="x")
+        if not self._claude_key():
+            ctk.CTkLabel(kc, text="Make one at console.anthropic.com › API keys. It is paid per use (a few US cents per listing). It stays only on this laptop.",
+                         font=F(12), text_color=C["muted"], anchor="w", wraplength=880, justify="left").pack(fill="x", pady=(2, 6))
+        r = ctk.CTkFrame(kc, fg_color="transparent"); r.pack(fill="x", pady=(4, 0))
+        ge = ctk.CTkEntry(r, placeholder_text="Claude API key (sk-ant-...)", width=420, show="•"); ge.pack(side="left")
+        if self._claude_key():
+            ge.insert(0, self._claude_key())
 
-            def sv():
-                self.cfg["gemini_api_key"] = ge.get().strip(); save_cfg(self.cfg); self.toast("Gemini key saved"); self.render()
-            self.btn(r, "Save", sv, "primary", small=True).pack(side="left", padx=8)
+        def sv():
+            self.cfg["anthropic_api_key"] = ge.get().strip(); save_cfg(self.cfg); self.toast("Claude key saved"); self.render()
+        self.btn(r, "Save", sv, "primary", small=True).pack(side="left", padx=8)
         c = self.card(p)
         ctk.CTkLabel(c, text="1. Shop", font=F(13, "bold"), anchor="w").pack(fill="x")
         shop = getattr(self, "_nl_shop", self.NL_SHOPS[0])
