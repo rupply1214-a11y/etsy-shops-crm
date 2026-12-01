@@ -11,7 +11,7 @@ Data lives in your Supabase project (same tables as setup/supabase-setup.sql), s
 sees the same records. Updates: app.py downloads the newest app.py + crm.py from GitHub on every
 start, so "Refresh App" is all you need after Claude changes something.
 """
-CRM_VERSION = "1.3.1"
+CRM_VERSION = "1.3.2"
 
 import os
 import sys
@@ -173,6 +173,18 @@ def load_cfg():
             return json.load(f)
     except Exception:
         return {}
+
+
+def _pw(p):
+    """Light encoding so the password is not stored as plain text in crm_config.json (this laptop only)."""
+    import base64
+    return base64.b64encode(("crm:" + p).encode("utf-8")).decode("ascii")
+
+
+def _unpw(v):
+    import base64
+    t = base64.b64decode(v.encode("ascii")).decode("utf-8")
+    return t[4:] if t.startswith("crm:") else t
 
 
 def save_cfg(cfg):
@@ -1048,13 +1060,19 @@ class CRM:
         return sb
 
     def _auto_connect(self):
-        if not (self.cfg.get("url") and self.cfg.get("key") and self.cfg.get("refresh_token")):
+        if not (self.cfg.get("url") and self.cfg.get("key") and (self.cfg.get("refresh_token") or self.cfg.get("pw"))):
             self.render()
             return
+        self.cfg.setdefault("refresh_token", "")
         self.sb = self._make_sb()
 
         def work():
-            self.sb.restore(self.cfg["refresh_token"])
+            try:
+                self.sb.restore(self.cfg["refresh_token"])
+            except Exception:
+                if not (self.cfg.get("email") and self.cfg.get("pw")):
+                    raise
+                self.sb.sign_in(self.cfg["email"], _unpw(self.cfg["pw"]))  # remembered login on this laptop
             self.st.load(self.sb)
             return self.check_updates()
 
@@ -2639,6 +2657,8 @@ class CRM:
             if self.cfg.get("email"):
                 em.insert(0, self.cfg["email"])
             pw = ctk.CTkEntry(i2, placeholder_text="Password", show="•"); pw.pack(fill="x", pady=4)
+            keep = ctk.CTkCheckBox(i2, text="Keep me signed in on this laptop (remembers the password here, so you never type it again)", font=F(12))
+            keep.select(); keep.pack(anchor="w", pady=(4, 2))
             msg = ctk.CTkLabel(i2, text="", text_color=C["bad"], anchor="w"); msg.pack(fill="x")
 
             def go():
@@ -2650,6 +2670,10 @@ class CRM:
 
                 def work():
                     self.sb.sign_in(em.get().strip(), pw.get())
+                    if keep.get():
+                        self.cfg["email"] = em.get().strip(); self.cfg["pw"] = _pw(pw.get()); save_cfg(self.cfg)
+                    else:
+                        self.cfg.pop("pw", None); save_cfg(self.cfg)
                     self.st.load(self.sb)
                     return self.check_updates()
 
@@ -2679,7 +2703,7 @@ class CRM:
         ctk.CTkFrame(p, height=40, fg_color="transparent").pack()
 
     def sign_out(self):
-        self.cfg.pop("refresh_token", None); save_cfg(self.cfg)
+        self.cfg.pop("refresh_token", None); self.cfg.pop("pw", None); save_cfg(self.cfg)
         self.sb = None; self.st = Store(); self.st.build_index()
         self.lbl_sync.configure(text="Not connected", text_color=C["faint"]); self.lbl_user.configure(text="")
         self._refresh_shop_menu(); self.show("Settings & updates")
