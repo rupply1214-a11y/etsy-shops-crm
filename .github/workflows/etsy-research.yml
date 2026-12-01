@@ -1,0 +1,22 @@
+name: Etsy research
+
+# Claude starts this to study competitor listings (public Etsy data) for new listing content.
+on:
+  workflow_dispatch:
+    inputs:
+      input:
+        description: "Search phrases and/or listing links, one per line (use \\n between lines)"
+        required: true
+
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests
+      - name: Research
+        env:
+          ETSY_KEYSTRING: ${{ secrets.ETSY_KEYSTRING }}
+          ETSY_SHARED_SECRET: ${{ secrets.ETSY_SHARED_SECRET }}
+          INPUT: ${{ inputs.input }}
+        run: python tools/etsy_research.py

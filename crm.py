@@ -11,7 +11,7 @@ Data lives in your Supabase project (same tables as setup/supabase-setup.sql), s
 sees the same records. Updates: app.py downloads the newest app.py + crm.py from GitHub on every
 start, so "Refresh App" is all you need after Claude changes something.
 """
-CRM_VERSION = "1.4.1"
+CRM_VERSION = "1.4.2"
 
 import os
 import sys
@@ -852,7 +852,7 @@ class PhotoSync:
 # ------------------------------------------------------------------ the CRM UI
 CRM_PAGES = ["Dashboard", "Tasks", "This week", "New listing", "Listings", "Photos", "Competitor tags", "Orders & sales", "Customers", "Sheets", "Import data", "Shops & schedules", "Report for Claude", "Settings & updates"]
 NAV = [("WORK", ["Dashboard", "Tasks", "This week"]),
-       ("SHOP DATA", ["New listing", "Listings", "Photos", "Competitor tags", "Orders & sales", "Customers", "Sheets"]),
+       ("SHOP DATA", ["Listings", "Photos", "Competitor tags", "Orders & sales", "Customers", "Sheets"]),
        ("SETUP", ["Import data", "Shops & schedules", "Report for Claude", "Settings & updates"])]
 
 
