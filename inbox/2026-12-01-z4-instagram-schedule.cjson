@@ -1,0 +1,1 @@
+{"plan": "Schedule fix: Instagram posts and reels run automatically", "settings": {"shops": [{"id": "*", "schedules": [{"name": "Instagram", "until": "2027-01-09", "warnDays": 10}]}]}, "tasks": []}

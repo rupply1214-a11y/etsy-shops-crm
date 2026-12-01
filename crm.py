@@ -11,7 +11,7 @@ Data lives in your Supabase project (same tables as setup/supabase-setup.sql), s
 sees the same records. Updates: app.py downloads the newest app.py + crm.py from GitHub on every
 start, so "Refresh App" is all you need after Claude changes something.
 """
-CRM_VERSION = "1.5.2"
+CRM_VERSION = "1.5.3"
 
 import os
 import sys
@@ -29,6 +29,10 @@ import tkinter as tk
 from tkinter import ttk, filedialog, messagebox
 import customtkinter as ctk
 import requests
+
+def _sname(n):
+    """Schedule names match ignoring case and extra spaces ('Instagram ' == 'instagram')."""
+    return " ".join(str(n or "").split()).lower()
 
 PLAN_REPO = "rupply1214-a11y/etsy-shops-crm"  # Claude drops plan files in inbox/ here; the CRM imports them by itself
 
@@ -2787,8 +2791,8 @@ Return JSON with keys alt, title, desc, tags, why:
                             sch = [dict(q) for q in (x.get("schedules") or [])]; hit = False
                             for sc in ps.get("schedules") or []:
                                 for q in sch:
-                                    if q.get("name") == sc.get("name"):
-                                        q.update(sc); hit = True
+                                    if _sname(q.get("name")) == _sname(sc.get("name")):
+                                        q.update({k: v for k, v in sc.items() if k != "name"}); hit = True
                             if hit:
                                 x["schedules"] = sch; x["updated_at"] = now
                                 self.sb.upsert("shops", [x])
@@ -2801,9 +2805,9 @@ Return JSON with keys alt, title, desc, tags, why:
                     if isinstance(ps.get("schedules"), list):
                         sch = [dict(s) for s in (x.get("schedules") or [])]
                         for sc in ps["schedules"]:
-                            ex = next((s for s in sch if s.get("name") == sc.get("name")), None)
+                            ex = next((s for s in sch if _sname(s.get("name")) == _sname(sc.get("name"))), None)
                             if ex:
-                                ex.update(sc)
+                                ex.update({k: v for k, v in sc.items() if k != "name"})
                             else:
                                 sch.append(sc)
                         x["schedules"] = sch
