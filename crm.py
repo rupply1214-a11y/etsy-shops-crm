@@ -11,7 +11,7 @@ Data lives in your Supabase project (same tables as setup/supabase-setup.sql), s
 sees the same records. Updates: app.py downloads the newest app.py + crm.py from GitHub on every
 start, so "Refresh App" is all you need after Claude changes something.
 """
-CRM_VERSION = "1.5.3"
+CRM_VERSION = "1.5.4"
 
 import os
 import sys
@@ -2767,6 +2767,10 @@ Return JSON with keys alt, title, desc, tags, why:
             r.update(id=x["id"], shop=str(x.get("shop") or ""), title=str(x["title"]), area=x.get("area") or "other", sku=str(x.get("sku") or ""), due=x.get("due") or None,
                      priority=int(x.get("priority") or 2), steps=str(x.get("steps") or ""), copy=[{"label": str(c.get("label", "")), "text": str(c.get("text", ""))} for c in (x.get("copy") or []) if isinstance(c, dict)],
                      follow_up_days=None if fud is None else int(fud), plan=pp["plan"], source="plan", updated_at=now)
+            if x.get("setStatus") in STATUS:  # Claude saw the work is done (e.g. the files are in Drive)
+                r["status"] = x["setStatus"]
+                if x["setStatus"] == "done" and not r.get("done_at"):
+                    r["done_at"] = now
             if not cur:
                 r.update(notes=x.get("notes") or "", done_at=x.get("doneAt") or x.get("done_at"), started_at=x.get("startedAt") or x.get("started_at"))
             rows.append(r)
@@ -2829,7 +2833,7 @@ Return JSON with keys alt, title, desc, tags, why:
             return out
         for f in sorted((f for f in files if isinstance(f, dict)), key=lambda f: f.get("name", "")):
             name = f.get("name", "")
-            if not name.endswith((".json", ".cjson")) or name in done or not f.get("download_url"):
+            if not name.endswith((".json", ".cjson", ".c2json")) or name in done or not f.get("download_url"):
                 continue
             try:
                 data = requests.get(f["download_url"], timeout=30).json()

@@ -1,0 +1,154 @@
+{
+ "plan": "Claude update 3 Dec: reels RL44-RL53 in the queue",
+ "removeTasks": [
+  "p1-reel-handover"
+ ],
+ "settings": {
+  "shops": [
+   {
+    "id": "patternsbyrish",
+    "schedules": [
+     {
+      "name": "Instagram ",
+      "until": "2027-01-18",
+      "warnDays": 10
+     }
+    ]
+   }
+  ]
+ },
+ "tasks": [
+  {
+   "id": "p1-reel-rl44",
+   "shop": "patternsbyrish",
+   "title": "Make reels in Gemini: RL44_BW_ButtonAtelier + RL45_Epic_NeedleMountain",
+   "area": "instagram",
+   "due": "2026-12-02",
+   "priority": 2,
+   "setStatus": "done"
+  },
+  {
+   "id": "p1-reel-rl46",
+   "shop": "patternsbyrish",
+   "title": "Make reels in Gemini: RL46_Atelier_RedCoat + RL47_Mini_SpoolTrain",
+   "area": "instagram",
+   "due": "2026-12-03",
+   "priority": 2,
+   "setStatus": "done"
+  },
+  {
+   "id": "p1-reel-rl48",
+   "shop": "patternsbyrish",
+   "title": "Make reels in Gemini: RL48_Vintage_Barn_Treadle + RL49_Morph_SilkwormToGown",
+   "area": "instagram",
+   "due": "2026-12-04",
+   "priority": 2,
+   "setStatus": "done"
+  },
+  {
+   "id": "p1-reel-rl50",
+   "shop": "patternsbyrish",
+   "title": "Make reels in Gemini: RL50_Cartoon_TailorCat + RL51_BW_SuitFitting",
+   "area": "instagram",
+   "due": "2026-12-05",
+   "priority": 2,
+   "setStatus": "done"
+  },
+  {
+   "id": "p1-reel-rl52",
+   "shop": "patternsbyrish",
+   "title": "Make reels in Gemini: RL52_Vintage_TwoGenerations + RL53_Atelier_LinenSummer",
+   "area": "instagram",
+   "due": "2026-12-07",
+   "priority": 2,
+   "setStatus": "done"
+  },
+  {
+   "id": "p1-reel-rl54",
+   "shop": "patternsbyrish",
+   "title": "Make reels in Gemini (slow cozy style): RL54_Vintage_RainyWindow + RL55_Vintage_DustyAttic",
+   "area": "instagram",
+   "due": "2026-12-04",
+   "priority": 2,
+   "steps": "Why: your slow, cozy vintage-machine reels got the most likes (up to 254). The fast cartoon/miniature ones got 5-30. So the last reels are all in that winning style.\n1. Open Gemini (video) and paste the prompt from Copy. One prompt = one reel.\n2. Keep it slow and calm. If it looks AI-made (melting hands, objects popping in), make it once more.\n3. Download and put it in Drive > PatternsByRish Reels > Batch 2 with the file name shown.\n4. Mark Done.",
+   "copy": [
+    {
+     "label": "RL54_Vintage_RainyWindow",
+     "text": "A black antique Singer sewing machine with gold decals sits by a big window on a rainy morning. Raindrops run down the glass, a cup of steaming tea beside the machine. Close up, the needle slowly stitches cream linen while a hand guides the fabric. Room sound: gentle rain on the window. Vertical 9:16, 8 seconds. One slow, calm, continuous shot (or at most 2 gentle shots), the camera moving very slowly. Photorealistic real-camera footage like a phone video by a real sewist: soft natural light, shallow depth of field, real dust and fabric texture, light film grain, slightly imperfect handheld feel. Nothing morphs or pops in; hands have five normal fingers; no faces needed. Sound: only real ambient sound, the soft rhythmic clatter of the machine plus the room sound described. No music, no text, no captions, no logos, no watermark."
+    },
+    {
+     "label": "RL55_Vintage_DustyAttic",
+     "text": "Extreme macro of a rusty, dusty old sewing machine in a dark attic, a single beam of sunlight with floating dust. A hand slowly wipes the dust off the gold Singer logo, revealing the shine underneath. Room sound: creaky wood, soft wind. Vertical 9:16, 8 seconds. One slow, calm, continuous shot (or at most 2 gentle shots), the camera moving very slowly. Photorealistic real-camera footage like a phone video by a real sewist: soft natural light, shallow depth of field, real dust and fabric texture, light film grain, slightly imperfect handheld feel. Nothing morphs or pops in; hands have five normal fingers; no faces needed. Sound: only real ambient sound, the soft rhythmic clatter of the machine plus the room sound described. No music, no text, no captions, no logos, no watermark."
+    }
+   ]
+  },
+  {
+   "id": "p1-reel-rl56",
+   "shop": "patternsbyrish",
+   "title": "Make reels in Gemini (slow cozy style): RL56_Vintage_Singer1920_Restored + RL57_Vintage_MorningCoffee",
+   "area": "instagram",
+   "due": "2026-12-05",
+   "priority": 2,
+   "steps": "Why: your slow, cozy vintage-machine reels got the most likes (up to 254). The fast cartoon/miniature ones got 5-30. So the last reels are all in that winning style.\n1. Open Gemini (video) and paste the prompt from Copy. One prompt = one reel.\n2. Keep it slow and calm. If it looks AI-made (melting hands, objects popping in), make it once more.\n3. Download and put it in Drive > PatternsByRish Reels > Batch 2 with the file name shown.\n4. Mark Done.",
+   "copy": [
+    {
+     "label": "RL56_Vintage_Singer1920_Restored",
+     "text": "A restored 1920s black Singer hand-crank sewing machine glowing under a warm desk lamp at night. A hand turns the crank slowly and the needle stitches burgundy velvet. Room sound: quiet clock ticking. Vertical 9:16, 8 seconds. One slow, calm, continuous shot (or at most 2 gentle shots), the camera moving very slowly. Photorealistic real-camera footage like a phone video by a real sewist: soft natural light, shallow depth of field, real dust and fabric texture, light film grain, slightly imperfect handheld feel. Nothing morphs or pops in; hands have five normal fingers; no faces needed. Sound: only real ambient sound, the soft rhythmic clatter of the machine plus the room sound described. No music, no text, no captions, no logos, no watermark."
+    },
+    {
+     "label": "RL57_Vintage_MorningCoffee",
+     "text": "A slow morning on a wooden sewing table: an old cream-colored vintage sewing machine, a coffee cup, scissors and a paper sewing pattern. Morning sun slowly moves across the table as the machine stitches a soft floral cotton. Room sound: birds outside, coffee being set down. Vertical 9:16, 8 seconds. One slow, calm, continuous shot (or at most 2 gentle shots), the camera moving very slowly. Photorealistic real-camera footage like a phone video by a real sewist: soft natural light, shallow depth of field, real dust and fabric texture, light film grain, slightly imperfect handheld feel. Nothing morphs or pops in; hands have five normal fingers; no faces needed. Sound: only real ambient sound, the soft rhythmic clatter of the machine plus the room sound described. No music, no text, no captions, no logos, no watermark."
+    }
+   ]
+  },
+  {
+   "id": "p1-reel-rl58",
+   "shop": "patternsbyrish",
+   "title": "Make reels in Gemini (slow cozy style): RL58_Vintage_TreadleFeet + RL59_Vintage_SnowCabin",
+   "area": "instagram",
+   "due": "2026-12-07",
+   "priority": 2,
+   "steps": "Why: your slow, cozy vintage-machine reels got the most likes (up to 254). The fast cartoon/miniature ones got 5-30. So the last reels are all in that winning style.\n1. Open Gemini (video) and paste the prompt from Copy. One prompt = one reel.\n2. Keep it slow and calm. If it looks AI-made (melting hands, objects popping in), make it once more.\n3. Download and put it in Drive > PatternsByRish Reels > Batch 2 with the file name shown.\n4. Mark Done.",
+   "copy": [
+    {
+     "label": "RL58_Vintage_TreadleFeet",
+     "text": "Low close shot of feet in wool socks rocking the iron treadle of an antique treadle sewing machine, then slowly tilting up to the needle stitching a wool fabric. Warm lamp light in a farmhouse room. Room sound: the treadle's soft rhythmic creak. Vertical 9:16, 8 seconds. One slow, calm, continuous shot (or at most 2 gentle shots), the camera moving very slowly. Photorealistic real-camera footage like a phone video by a real sewist: soft natural light, shallow depth of field, real dust and fabric texture, light film grain, slightly imperfect handheld feel. Nothing morphs or pops in; hands have five normal fingers; no faces needed. Sound: only real ambient sound, the soft rhythmic clatter of the machine plus the room sound described. No music, no text, no captions, no logos, no watermark."
+    },
+    {
+     "label": "RL59_Vintage_SnowCabin",
+     "text": "An antique sewing machine on a table inside a wooden cabin, snow falling softly outside the window, fairy lights and a fireplace glowing in the background. The needle slowly stitches red plaid flannel. Room sound: crackling fire. Vertical 9:16, 8 seconds. One slow, calm, continuous shot (or at most 2 gentle shots), the camera moving very slowly. Photorealistic real-camera footage like a phone video by a real sewist: soft natural light, shallow depth of field, real dust and fabric texture, light film grain, slightly imperfect handheld feel. Nothing morphs or pops in; hands have five normal fingers; no faces needed. Sound: only real ambient sound, the soft rhythmic clatter of the machine plus the room sound described. No music, no text, no captions, no logos, no watermark."
+    }
+   ]
+  },
+  {
+   "id": "p1-reel-rl60",
+   "shop": "patternsbyrish",
+   "title": "Make reels in Gemini (slow cozy style): RL60_Vintage_GrandmaHands",
+   "area": "instagram",
+   "due": "2026-12-08",
+   "priority": 2,
+   "steps": "Why: your slow, cozy vintage-machine reels got the most likes (up to 254). The fast cartoon/miniature ones got 5-30. So the last reels are all in that winning style.\n1. Open Gemini (video) and paste the prompt from Copy. One prompt = one reel.\n2. Keep it slow and calm. If it looks AI-made (melting hands, objects popping in), make it once more.\n3. Download and put it in Drive > PatternsByRish Reels > Batch 2 with the file name shown.\n4. Mark Done.",
+   "copy": [
+    {
+     "label": "RL60_Vintage_GrandmaHands",
+     "text": "Close up of elderly hands with a thimble guiding pale blue cotton under the needle of an old black sewing machine, then a young woman's hands gently take over the fabric in the same shot. Soft window light. Room sound: quiet machine rhythm and a soft laugh. Vertical 9:16, 8 seconds. One slow, calm, continuous shot (or at most 2 gentle shots), the camera moving very slowly. Photorealistic real-camera footage like a phone video by a real sewist: soft natural light, shallow depth of field, real dust and fabric texture, light film grain, slightly imperfect handheld feel. Nothing morphs or pops in; hands have five normal fingers; no faces needed. Sound: only real ambient sound, the soft rhythmic clatter of the machine plus the room sound described. No music, no text, no captions, no logos, no watermark."
+    }
+   ]
+  },
+  {
+   "id": "p1-reel-handover2",
+   "shop": "patternsbyrish",
+   "title": "Tell Claude: reels RL54-RL60 are in Drive",
+   "area": "instagram",
+   "due": "2026-12-09",
+   "priority": 1,
+   "steps": "1. Check RL54 to RL60 are in Drive > PatternsByRish Reels > Batch 2.\n2. Send the message from Copy to Claude.",
+   "copy": [
+    {
+     "label": "Message for Claude",
+     "text": "Reels RL54 to RL60 are in Drive (Batch 2). Please add them to the auto-posting queue."
+    }
+   ]
+  }
+ ]
+}
