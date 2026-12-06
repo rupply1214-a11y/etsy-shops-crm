@@ -1,0 +1,20 @@
+{
+ "plan": "Review moved to 7 Dec",
+ "tasks": [
+  {
+   "id": "p1-csv-rish-sew",
+   "shop": "patternsbyrish",
+   "title": "7 Dec review: download Rish + SewPatternsCo CSVs (data till 6 Dec night), import, send to Claude",
+   "area": "data",
+   "due": "2026-12-07",
+   "priority": 1,
+   "steps": "Why: this is the 30-day review. Many Rish listings stopped or slowed; Claude needs fresh files to fix them.\n1. In Etsy (PatternsByRish): Shop Manager > Settings > Options > Download data: download Listings CSV and Order Items CSV (all of 2026).\n2. Do the same in SewPatternsCo.\n3. In the CRM: Import data > import all 4 files into the right shop.\n4. Send the 4 files to Claude with the message from Copy.\n5. Mark Done. Claude then makes the listing desks and the next tasks arrive in the CRM by themselves.",
+   "copy": [
+    {
+     "label": "Message for Claude",
+     "text": "7 Dec review: here are the Listings and Order Items CSVs for PatternsByRish and SewPatternsCo (data till 6 Dec). Please check results of the last changes, fix stopped and declining listings, make the listing desks, and put the next tasks in my CRM."
+    }
+   ]
+  }
+ ]
+}
