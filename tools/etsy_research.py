@@ -43,8 +43,14 @@ def main():
             tc = Counter(t.lower() for x in res for t in x["tags"])
             out["queries"][ln] = {"results": res, "top_tags": tc.most_common(50)}
         time.sleep(0.3)
+    # one short line per query: GitHub drops very long log lines
     print("===RESEARCH===")
-    print(json.dumps(out, ensure_ascii=False))
+    for q, v in out["queries"].items():
+        if "results" in v:
+            v = dict(results=sorted(v["results"], key=lambda x: -(x["favs"] or 0))[:12], top_tags=v["top_tags"][:40])
+        print(json.dumps({"q": q, **v}, ensure_ascii=False))
+    for l in out["links"]:
+        print(json.dumps({"link": l}, ensure_ascii=False))
     print("===END===")
 
 
