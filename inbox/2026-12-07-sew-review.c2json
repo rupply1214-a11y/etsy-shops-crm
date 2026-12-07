@@ -1,0 +1,66 @@
+{
+ "plan": "Sew review 7 Dec",
+ "tasks": [
+  {
+   "id": "s7-desk-1",
+   "shop": "sewpatternsco",
+   "title": "Sew desk batch 1: RV35-298, RV34-181, RV02-166, RV24-139",
+   "area": "listing",
+   "sku": "RV35-298, RV34-181, RV02-166, RV24-139",
+   "due": "2026-12-10",
+   "priority": 1,
+   "steps": "Why: these listings got almost no views in 30 days. Their titles were nearly the same as the Rish listing of the same design, so the two shops competed. The new content uses different buyer words.\n1. Open the Sew Listing Desk: https://claude.ai/artifact/8tqLwNxBD1K6zVS3xdgkab\n2. For RV35-298, RV34-181, RV02-166, RV24-139: paste alt text, title, description start and 13 tags on Etsy. Save.\n3. Tick Done in the desk, then mark this task Done.",
+   "followUpDays": 21,
+   "copy": [
+    {
+     "label": "SKUs",
+     "text": "RV35-298, RV34-181, RV02-166, RV24-139"
+    }
+   ]
+  },
+  {
+   "id": "s7-desk-2",
+   "shop": "sewpatternsco",
+   "title": "Sew desk batch 2: RV17-231, RV27-27, RV47-R142, RV46-R303",
+   "area": "listing",
+   "sku": "RV17-231, RV27-27, RV47-R142, RV46-R303",
+   "due": "2026-12-11",
+   "priority": 1,
+   "steps": "Why: these listings got almost no views in 30 days. Their titles were nearly the same as the Rish listing of the same design, so the two shops competed. The new content uses different buyer words.\n1. Open the Sew Listing Desk: https://claude.ai/artifact/8tqLwNxBD1K6zVS3xdgkab\n2. For RV17-231, RV27-27, RV47-R142, RV46-R303: paste alt text, title, description start and 13 tags on Etsy. Save.\n3. Tick Done in the desk, then mark this task Done.",
+   "followUpDays": 21,
+   "copy": [
+    {
+     "label": "SKUs",
+     "text": "RV17-231, RV27-27, RV47-R142, RV46-R303"
+    }
+   ]
+  },
+  {
+   "id": "s7-desk-3",
+   "shop": "sewpatternsco",
+   "title": "Sew desk batch 3: RV45-R294, RV03-56, RV10-271, RV08-98",
+   "area": "listing",
+   "sku": "RV45-R294, RV03-56, RV10-271, RV08-98",
+   "due": "2026-12-12",
+   "priority": 1,
+   "steps": "Why: these listings got almost no views in 30 days. Their titles were nearly the same as the Rish listing of the same design, so the two shops competed. The new content uses different buyer words.\n1. Open the Sew Listing Desk: https://claude.ai/artifact/8tqLwNxBD1K6zVS3xdgkab\n2. For RV45-R294, RV03-56, RV10-271, RV08-98: paste alt text, title, description start and 13 tags on Etsy. Save.\n3. Tick Done in the desk, then mark this task Done.",
+   "followUpDays": 21,
+   "copy": [
+    {
+     "label": "SKUs",
+     "text": "RV45-R294, RV03-56, RV10-271, RV08-98"
+    }
+   ]
+  },
+  {
+   "id": "p1-csv-rish-sew",
+   "shop": "sewpatternsco",
+   "title": "Send SewPatternsCo files to Claude",
+   "area": "data",
+   "due": "2026-12-07",
+   "priority": 1,
+   "setStatus": "done",
+   "steps": "Done: Sew listings and stats received."
+  }
+ ]
+}
