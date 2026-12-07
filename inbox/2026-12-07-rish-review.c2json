@@ -1,0 +1,81 @@
+{
+ "plan": "Rish review 7 Dec",
+ "tasks": [
+  {
+   "id": "r7-desk-1",
+   "shop": "patternsbyrish",
+   "title": "Rish desk batch 1: R058, R234, R185, R048",
+   "area": "listing",
+   "sku": "R058, R234, R185, R048",
+   "due": "2026-12-07",
+   "priority": 1,
+   "steps": "Why: these 4 listings suit winter but had no or falling sales. New content comes from the best-selling competitor listings.\n1. Open the Rish Listing Desk: https://claude.ai/artifact/Lj8cRvmbSD9RK9931bWEnv\n2. For R058, R234, R185, R048: open each listing on Etsy (old title is on the ticket), paste new title, description start, 13 tags, alt text. Save.\n3. Tick Done in the desk, then mark this task Done.",
+   "followUpDays": 21,
+   "copy": [
+    {
+     "label": "SKUs",
+     "text": "R058, R234, R185, R048"
+    }
+   ]
+  },
+  {
+   "id": "r7-desk-2",
+   "shop": "patternsbyrish",
+   "title": "Rish desk batch 2: R166, R093, R151, R045",
+   "area": "listing",
+   "sku": "R166, R093, R151, R045",
+   "due": "2026-12-08",
+   "priority": 1,
+   "steps": "Why: these 4 listings suit winter but had no or falling sales. New content comes from the best-selling competitor listings.\n1. Open the Rish Listing Desk: https://claude.ai/artifact/Lj8cRvmbSD9RK9931bWEnv\n2. For R166, R093, R151, R045: open each listing on Etsy (old title is on the ticket), paste new title, description start, 13 tags, alt text. Save.\n3. Tick Done in the desk, then mark this task Done.",
+   "followUpDays": 21,
+   "copy": [
+    {
+     "label": "SKUs",
+     "text": "R166, R093, R151, R045"
+    }
+   ]
+  },
+  {
+   "id": "r7-desk-3",
+   "shop": "patternsbyrish",
+   "title": "Rish desk batch 3: R025, R092, BUN001, R170",
+   "area": "listing",
+   "sku": "R025, R092, BUN001, R170",
+   "due": "2026-12-09",
+   "priority": 1,
+   "steps": "Why: these 4 listings suit winter but had no or falling sales. New content comes from the best-selling competitor listings.\n1. Open the Rish Listing Desk: https://claude.ai/artifact/Lj8cRvmbSD9RK9931bWEnv\n2. For R025, R092, BUN001, R170: open each listing on Etsy (old title is on the ticket), paste new title, description start, 13 tags, alt text. Save.\n3. Tick Done in the desk, then mark this task Done.",
+   "followUpDays": 21,
+   "copy": [
+    {
+     "label": "SKUs",
+     "text": "R025, R092, BUN001, R170"
+    }
+   ]
+  },
+  {
+   "id": "p1-csv-rish-sew",
+   "shop": "sewpatternsco",
+   "title": "Send SewPatternsCo files to Claude (Rish done)",
+   "area": "data",
+   "due": "2026-12-08",
+   "priority": 1,
+   "setStatus": "todo",
+   "steps": "Rish is done. For SewPatternsCo send: Order Items CSV 2026, Listings CSV, Orders CSV, and the 2 Stats screenshots (last 30 days + How shoppers found you).",
+   "copy": [
+    {
+     "label": "Message for Claude",
+     "text": "Here are the SewPatternsCo files for the review: Order Items, Listings, Orders CSV and Stats screenshots."
+    }
+   ]
+  },
+  {
+   "id": "r7-winter-bundle",
+   "shop": "patternsbyrish",
+   "title": "New bundle from winter winners: R146 + R155 + R182 + R093",
+   "area": "new",
+   "due": "2026-12-10",
+   "priority": 2,
+   "steps": "Why: R146 (37 sold in 30 days) and R155 (32) are your top sellers now. A bundle of long sleeve winter dresses lets buyers take more than one.\n1. Make the bundle PDF/Drive folder with R146, R155, R182, R093 (like your other bundles).\n2. Make the thumbnail.\n3. Send the thumbnail to Claude in the new-listing chat for the content."
+  }
+ ]
+}
