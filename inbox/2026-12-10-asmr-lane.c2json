@@ -1,0 +1,10 @@
+{
+ "plan": "10 Dec: ASMR reels replace tip reels in the Tue/Thu/Sat extra slot",
+ "tasks": [
+  {"id": "p1-tips-next", "shop": "PatternsByRish", "title": "Ask Claude for the next tip reels", "area": "instagram", "due": "2026-12-09", "priority": 2, "setStatus": "done",
+   "steps": "Replaced: tip-card reels got 188-1,100 views. ASMR reels go in this slot instead."},
+  {"id": "asmr-extra-1", "shop": "PatternsByRish", "title": "Send 3 ASMR reels for the Tue/Thu/Sat slot", "area": "instagram", "due": "2026-12-12", "priority": 1, "followUpDays": 7,
+   "steps": "Why: the ASMR reel (thread, pins, steam, sound on) got 41.4k views, 661 saves, 534 shares and 137 follows. Tip-card reels got 188-1,100.\n1. Make 3 short ASMR reels (8-15 sec, close-ups, real sewing sounds, no text on screen).\n2. Send them to Claude in chat with the message from Copy.\n3. Claude adds them to the extra slot (Tue/Thu/Sat, about 5 am India time = US evening).\nRepeat every week.",
+   "copy": [{"label": "Message for Claude", "text": "Here are this week's ASMR reels. Please add them to the Tue/Thu/Sat extra reel slot."}]}
+ ]
+}
